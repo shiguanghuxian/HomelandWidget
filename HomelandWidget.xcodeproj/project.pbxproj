@@ -1,0 +1,852 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0125415379CD843BE2F8C707 /* HomelandSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD1BD76FDB89B159D572483 /* HomelandSymbol.swift */; };
+		0628BAEB18B2139B3DAE692B /* HomelandSymbolMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8193221BCC615ED9487FEFB2 /* HomelandSymbolMark.swift */; };
+		0AEC480D592896743209AF84 /* HeroVisualMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52CA6B1DD181F178769AFB6 /* HeroVisualMetrics.swift */; };
+		0D21ECCB6D56F1ED4FD42113 /* ScaledWidgetPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59214C904C7E396C03E9B11B /* ScaledWidgetPreview.swift */; };
+		1486BA724BACA72BFB541A19 /* HomelandWidgetApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA56DBCB6E5C7F0DBA2DE064 /* HomelandWidgetApp.swift */; };
+		1D192E497F5F046311662F9A /* HomelandSymbolMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8193221BCC615ED9487FEFB2 /* HomelandSymbolMark.swift */; };
+		20D005B00C3CBCC61C0FF80D /* HeroVisualMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52CA6B1DD181F178769AFB6 /* HeroVisualMetrics.swift */; };
+		2421A242B9D0F7406B06D026 /* WidgetChromeMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2A1E74F9B4EB8AB9B50E92 /* WidgetChromeMetrics.swift */; };
+		2832AEA98EAB679ABD5F790D /* HomelandWidgetSurfaceChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C41050DF17AE4624E830CBE /* HomelandWidgetSurfaceChrome.swift */; };
+		287CF6662BD1152AF8F29A87 /* MaoQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7252D3E570FA674C8C0347EE /* MaoQuote.swift */; };
+		2C6914E9D96DB45D6EC23F12 /* InfoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875DFE5B5FD65A09C5E6FA8B /* InfoMode.swift */; };
+		35205D148FFF8E14A9032342 /* VisualStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E89CA64E7F26FBCD5173E901 /* VisualStyle.swift */; };
+		3BF22E406D8CD203E89B9B09 /* MaoEncouragementCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2AE0ABF235F352CDAF17DA /* MaoEncouragementCatalog.swift */; };
+		3F669D9E986AD4052EAC080A /* WidgetLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81350E83FCDC8FB255465E8A /* WidgetLayout.swift */; };
+		411E5DDE4BF0A21B14B5059E /* InfoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875DFE5B5FD65A09C5E6FA8B /* InfoMode.swift */; };
+		4566B3BCF9A531589765B23E /* HomelandWidgetTextureBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = E769E5BEBC98B177A193F11E /* HomelandWidgetTextureBackground.swift */; };
+		4CD3C93FF05EC4BCE3626218 /* HomelandAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECC5EEA3A9AD50351A7FA43 /* HomelandAsset.swift */; };
+		4F183530571DD4BAEB0AB64E /* HeroVisualMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52CA6B1DD181F178769AFB6 /* HeroVisualMetrics.swift */; };
+		4FDF41F502C693BDC2E3DE3C /* FestivalCalendarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD497CA3FE9C434C1AFB764E /* FestivalCalendarTests.swift */; };
+		559937C6D26C97BB86C7764D /* HomelandAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECC5EEA3A9AD50351A7FA43 /* HomelandAsset.swift */; };
+		579F750649D034E23226106D /* HomelandWidgetTextureBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = E769E5BEBC98B177A193F11E /* HomelandWidgetTextureBackground.swift */; };
+		5A56BFA1E5AC91FD07F631BB /* HomelandWidgetWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A23C90159DB6399FF9634D42 /* HomelandWidgetWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5CAB8EBBD08EAE2231703740 /* WidgetLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81350E83FCDC8FB255465E8A /* WidgetLayout.swift */; };
+		5D7B62A5858AE367ED9586CD /* InfoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875DFE5B5FD65A09C5E6FA8B /* InfoMode.swift */; };
+		60FE29A358CB5CFF4428EBDD /* ScaledWidgetPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59214C904C7E396C03E9B11B /* ScaledWidgetPreview.swift */; };
+		63E8170048CA13E0C8F4568D /* HomelandWidgetTextContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE05AF5494122E7320DFEA6B /* HomelandWidgetTextContent.swift */; };
+		663F1B799D53CFA0DE34EBF6 /* VisualStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E89CA64E7F26FBCD5173E901 /* VisualStyle.swift */; };
+		6B9AE4D4E82796388E841A0D /* HeroVisualMetricsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287D543560BCE731A30BA795 /* HeroVisualMetricsTests.swift */; };
+		6BB952D1202C484EEB38D967 /* HomelandSymbolMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8193221BCC615ED9487FEFB2 /* HomelandSymbolMark.swift */; };
+		6C7AD82D30A704C5F7FC81DE /* QuoteOverlayMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9109BA37B4EA42E5E79645AC /* QuoteOverlayMetrics.swift */; };
+		6EF5C7266311B330A1E9ACE0 /* HomelandSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD1BD76FDB89B159D572483 /* HomelandSymbol.swift */; };
+		730E7D40751D9F3118231F06 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EBE263306B4CF5E8FCB39E9 /* Assets.xcassets */; };
+		747DA62C13C8AEEC78E690DC /* MaoEncouragementCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2AE0ABF235F352CDAF17DA /* MaoEncouragementCatalog.swift */; };
+		77B6BEEE3E21C368495DC3F4 /* HomelandSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD1BD76FDB89B159D572483 /* HomelandSymbol.swift */; };
+		7890DB8EEA03D0B93BDB8CD2 /* MaoEncouragementCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF40B06A2E0A999AEAD7EB0D /* MaoEncouragementCatalogTests.swift */; };
+		82B2730F1336FE262BFBB18C /* ThemeStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4AB48DD82956D16A1CAA08 /* ThemeStyle.swift */; };
+		868FFC899F464F1DCDC6A15E /* HomelandWidgetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D5DD328C3F02025C59F6DC /* HomelandWidgetCard.swift */; };
+		881FA7127D644834F9F18C3D /* WidgetLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81350E83FCDC8FB255465E8A /* WidgetLayout.swift */; };
+		8B2103229412F15CDA185904 /* VisualStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E89CA64E7F26FBCD5173E901 /* VisualStyle.swift */; };
+		9022C2D79CC28200E7643D2C /* FestivalCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8697362CE5864A57607670E /* FestivalCalendar.swift */; };
+		9178CBD89BADC6FB76D0E981 /* QuoteOverlayMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9109BA37B4EA42E5E79645AC /* QuoteOverlayMetrics.swift */; };
+		95AFCE72D08C65A11085E5CD /* MaoQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7252D3E570FA674C8C0347EE /* MaoQuote.swift */; };
+		970083CEB2C6A66EC8BCBF97 /* HomelandTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2367C8DA9338552E7D50431 /* HomelandTimelineProvider.swift */; };
+		A77E4A57EAAFAB0C3B293C0B /* HomelandWidgetSurfaceChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C41050DF17AE4624E830CBE /* HomelandWidgetSurfaceChrome.swift */; };
+		AB930B3507385EB41D705E57 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C60373D6C65535477AA50D4 /* RootView.swift */; };
+		AF30430DAF55B38CDE929CFA /* HomelandWidgetTextureBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = E769E5BEBC98B177A193F11E /* HomelandWidgetTextureBackground.swift */; };
+		AF3EC08ACB718FB2D8CDDF58 /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6934578D1CBF4BCBC9132592 /* GalleryView.swift */; };
+		B057B95911AFAA84A48233C8 /* HomelandAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECC5EEA3A9AD50351A7FA43 /* HomelandAsset.swift */; };
+		B0F54B683AFEA6CDCD1D7B97 /* ThemeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C94ABE5412670C767E520B /* ThemeSettingsView.swift */; };
+		B3D5894263F0AE187D7284A1 /* HomelandWidgetSurfaceChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C41050DF17AE4624E830CBE /* HomelandWidgetSurfaceChrome.swift */; };
+		B6B7DF99ADE9CF3C84295954 /* MaoQuoteCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECB988217B5BC859E95B3B5 /* MaoQuoteCatalogTests.swift */; };
+		BBA7A06065E6721176D1817D /* WidgetChromeMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2A1E74F9B4EB8AB9B50E92 /* WidgetChromeMetrics.swift */; };
+		C24E6FB6751D261304E4C9F4 /* QuoteOverlayMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9109BA37B4EA42E5E79645AC /* QuoteOverlayMetrics.swift */; };
+		C6A18BE3E961D612D1718363 /* MaoQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7252D3E570FA674C8C0347EE /* MaoQuote.swift */; };
+		C7051EC531275D59682A4FB3 /* HomelandWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CDE665BDFC45454BBA33A94 /* HomelandWidgetBundle.swift */; };
+		D1D49F26AEA13E8EB2560DB2 /* FestivalCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8697362CE5864A57607670E /* FestivalCalendar.swift */; };
+		D2032D7814DA9D26DF16E0AA /* WidgetChromeMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2A1E74F9B4EB8AB9B50E92 /* WidgetChromeMetrics.swift */; };
+		D561143D10897BA72EF1AA73 /* HomelandWidgetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D5DD328C3F02025C59F6DC /* HomelandWidgetCard.swift */; };
+		DD750312207ECCC928A60917 /* HomelandWidgetTextContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE05AF5494122E7320DFEA6B /* HomelandWidgetTextContent.swift */; };
+		DF63EC8E9726516071472870 /* FestivalCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8697362CE5864A57607670E /* FestivalCalendar.swift */; };
+		DF67DCD96C322000E50BA583 /* HomelandWidgetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D5DD328C3F02025C59F6DC /* HomelandWidgetCard.swift */; };
+		E4AAD09939A564EA2B906992 /* HomelandWidgetTextContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE05AF5494122E7320DFEA6B /* HomelandWidgetTextContent.swift */; };
+		E97E73FFE339D60988F24A12 /* ScaledWidgetPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59214C904C7E396C03E9B11B /* ScaledWidgetPreview.swift */; };
+		EAE9823DEA50255C71016575 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5A792ED4BBE54DA4E49146 /* PreviewView.swift */; };
+		F0B04820BD02FCC58754EBE4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EBE263306B4CF5E8FCB39E9 /* Assets.xcassets */; };
+		F29AD00AC27C524F0399E8C6 /* HomelandWidgetIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8186CD756C75F1731B13382 /* HomelandWidgetIntent.swift */; };
+		F2D2B905E004D645F9DFE7E6 /* ThemeStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4AB48DD82956D16A1CAA08 /* ThemeStyle.swift */; };
+		F76E24539067556BD4EF6FA1 /* ThemeStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4AB48DD82956D16A1CAA08 /* ThemeStyle.swift */; };
+		F972721324691A80302679DD /* ModelDefaultsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F04C92798AF7D704B3C2B564 /* ModelDefaultsTests.swift */; };
+		FA1B03528B7CE75AD43375EB /* MaoEncouragementCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2AE0ABF235F352CDAF17DA /* MaoEncouragementCatalog.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		2A77691F8C50C5833BE5738C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8A7E748228D55418368C9C9E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A5A707B9FBDC930EE3A348E5;
+			remoteInfo = HomelandWidgetWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E80B1103DD9AA6A61E6F617C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5A56BFA1E5AC91FD07F631BB /* HomelandWidgetWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1CDE665BDFC45454BBA33A94 /* HomelandWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetBundle.swift; sourceTree = "<group>"; };
+		287D543560BCE731A30BA795 /* HeroVisualMetricsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroVisualMetricsTests.swift; sourceTree = "<group>"; };
+		2C5A792ED4BBE54DA4E49146 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
+		4C41050DF17AE4624E830CBE /* HomelandWidgetSurfaceChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetSurfaceChrome.swift; sourceTree = "<group>"; };
+		4FDA55D06B862D3FECE766B9 /* HomelandWidgetTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HomelandWidgetTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		59214C904C7E396C03E9B11B /* ScaledWidgetPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScaledWidgetPreview.swift; sourceTree = "<group>"; };
+		5E2AE0ABF235F352CDAF17DA /* MaoEncouragementCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaoEncouragementCatalog.swift; sourceTree = "<group>"; };
+		6934578D1CBF4BCBC9132592 /* GalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
+		6B2A1E74F9B4EB8AB9B50E92 /* WidgetChromeMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetChromeMetrics.swift; sourceTree = "<group>"; };
+		6C4AB48DD82956D16A1CAA08 /* ThemeStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeStyle.swift; sourceTree = "<group>"; };
+		7252D3E570FA674C8C0347EE /* MaoQuote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaoQuote.swift; sourceTree = "<group>"; };
+		76C94ABE5412670C767E520B /* ThemeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeSettingsView.swift; sourceTree = "<group>"; };
+		7F3491E8D045D6D3F79905D0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7FD1BD76FDB89B159D572483 /* HomelandSymbol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandSymbol.swift; sourceTree = "<group>"; };
+		81350E83FCDC8FB255465E8A /* WidgetLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetLayout.swift; sourceTree = "<group>"; };
+		8193221BCC615ED9487FEFB2 /* HomelandSymbolMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandSymbolMark.swift; sourceTree = "<group>"; };
+		875DFE5B5FD65A09C5E6FA8B /* InfoMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoMode.swift; sourceTree = "<group>"; };
+		8E85A10FDDEE0D2977F64614 /* HomelandWidget.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HomelandWidget.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8EBE263306B4CF5E8FCB39E9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		90DEA8809A3B7613CDE590B6 /* HomelandWidgetWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HomelandWidgetWidgets.entitlements; sourceTree = "<group>"; };
+		9109BA37B4EA42E5E79645AC /* QuoteOverlayMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteOverlayMetrics.swift; sourceTree = "<group>"; };
+		9C60373D6C65535477AA50D4 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		A1A60A212724A42AC5DF00FB /* HomelandWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HomelandWidget.entitlements; sourceTree = "<group>"; };
+		A23C90159DB6399FF9634D42 /* HomelandWidgetWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = HomelandWidgetWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3D5DD328C3F02025C59F6DC /* HomelandWidgetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetCard.swift; sourceTree = "<group>"; };
+		A52CA6B1DD181F178769AFB6 /* HeroVisualMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroVisualMetrics.swift; sourceTree = "<group>"; };
+		A8697362CE5864A57607670E /* FestivalCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalCalendar.swift; sourceTree = "<group>"; };
+		CD497CA3FE9C434C1AFB764E /* FestivalCalendarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalCalendarTests.swift; sourceTree = "<group>"; };
+		CF40B06A2E0A999AEAD7EB0D /* MaoEncouragementCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaoEncouragementCatalogTests.swift; sourceTree = "<group>"; };
+		D8186CD756C75F1731B13382 /* HomelandWidgetIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetIntent.swift; sourceTree = "<group>"; };
+		DC46508796B1A6777E09A7C2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E769E5BEBC98B177A193F11E /* HomelandWidgetTextureBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetTextureBackground.swift; sourceTree = "<group>"; };
+		E89CA64E7F26FBCD5173E901 /* VisualStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisualStyle.swift; sourceTree = "<group>"; };
+		EA56DBCB6E5C7F0DBA2DE064 /* HomelandWidgetApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetApp.swift; sourceTree = "<group>"; };
+		EECB988217B5BC859E95B3B5 /* MaoQuoteCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaoQuoteCatalogTests.swift; sourceTree = "<group>"; };
+		EECC5EEA3A9AD50351A7FA43 /* HomelandAsset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandAsset.swift; sourceTree = "<group>"; };
+		F04C92798AF7D704B3C2B564 /* ModelDefaultsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelDefaultsTests.swift; sourceTree = "<group>"; };
+		F2367C8DA9338552E7D50431 /* HomelandTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandTimelineProvider.swift; sourceTree = "<group>"; };
+		FE05AF5494122E7320DFEA6B /* HomelandWidgetTextContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetTextContent.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0B3D29FCEE8F7ABCED680AE4 /* FestivalCalendar */ = {
+			isa = PBXGroup;
+			children = (
+				A8697362CE5864A57607670E /* FestivalCalendar.swift */,
+			);
+			path = FestivalCalendar;
+			sourceTree = "<group>";
+		};
+		1814826189EE95CAEB3BD661 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				0B3D29FCEE8F7ABCED680AE4 /* FestivalCalendar */,
+				7DC437DE49C5AD74F8AF352D /* Models */,
+				2A4C7F365E148B93F589DE73 /* Rendering */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		2A4C7F365E148B93F589DE73 /* Rendering */ = {
+			isa = PBXGroup;
+			children = (
+				A52CA6B1DD181F178769AFB6 /* HeroVisualMetrics.swift */,
+				8193221BCC615ED9487FEFB2 /* HomelandSymbolMark.swift */,
+				A3D5DD328C3F02025C59F6DC /* HomelandWidgetCard.swift */,
+				4C41050DF17AE4624E830CBE /* HomelandWidgetSurfaceChrome.swift */,
+				E769E5BEBC98B177A193F11E /* HomelandWidgetTextureBackground.swift */,
+				9109BA37B4EA42E5E79645AC /* QuoteOverlayMetrics.swift */,
+				59214C904C7E396C03E9B11B /* ScaledWidgetPreview.swift */,
+				6B2A1E74F9B4EB8AB9B50E92 /* WidgetChromeMetrics.swift */,
+			);
+			path = Rendering;
+			sourceTree = "<group>";
+		};
+		2B7DBFC102E2870B146EF718 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				EA56DBCB6E5C7F0DBA2DE064 /* HomelandWidgetApp.swift */,
+				9C60373D6C65535477AA50D4 /* RootView.swift */,
+				A3E0AFA9B29C19055516B91D /* Resources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3B90F2BFEE6EBA29C3DB625F /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				F2367C8DA9338552E7D50431 /* HomelandTimelineProvider.swift */,
+				1CDE665BDFC45454BBA33A94 /* HomelandWidgetBundle.swift */,
+				D8186CD756C75F1731B13382 /* HomelandWidgetIntent.swift */,
+				D7DCFCCE8AEB996B3271656F /* Resources */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		3CFEC7D112389A220E9EC024 /* Preview */ = {
+			isa = PBXGroup;
+			children = (
+				2C5A792ED4BBE54DA4E49146 /* PreviewView.swift */,
+			);
+			path = Preview;
+			sourceTree = "<group>";
+		};
+		5E5F41EA00A497AD896985C1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8E85A10FDDEE0D2977F64614 /* HomelandWidget.app */,
+				4FDA55D06B862D3FECE766B9 /* HomelandWidgetTests.xctest */,
+				A23C90159DB6399FF9634D42 /* HomelandWidgetWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7B6D8C7474AD2718F4495FA8 /* Gallery */ = {
+			isa = PBXGroup;
+			children = (
+				6934578D1CBF4BCBC9132592 /* GalleryView.swift */,
+			);
+			path = Gallery;
+			sourceTree = "<group>";
+		};
+		7DC437DE49C5AD74F8AF352D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				EECC5EEA3A9AD50351A7FA43 /* HomelandAsset.swift */,
+				7FD1BD76FDB89B159D572483 /* HomelandSymbol.swift */,
+				FE05AF5494122E7320DFEA6B /* HomelandWidgetTextContent.swift */,
+				875DFE5B5FD65A09C5E6FA8B /* InfoMode.swift */,
+				5E2AE0ABF235F352CDAF17DA /* MaoEncouragementCatalog.swift */,
+				7252D3E570FA674C8C0347EE /* MaoQuote.swift */,
+				6C4AB48DD82956D16A1CAA08 /* ThemeStyle.swift */,
+				E89CA64E7F26FBCD5173E901 /* VisualStyle.swift */,
+				81350E83FCDC8FB255465E8A /* WidgetLayout.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		9B6CC53CBD94791554993059 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				76C94ABE5412670C767E520B /* ThemeSettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		A3E0AFA9B29C19055516B91D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A1A60A212724A42AC5DF00FB /* HomelandWidget.entitlements */,
+				DC46508796B1A6777E09A7C2 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D410DED3D16BD16D2263CECE /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				CD497CA3FE9C434C1AFB764E /* FestivalCalendarTests.swift */,
+				287D543560BCE731A30BA795 /* HeroVisualMetricsTests.swift */,
+				CF40B06A2E0A999AEAD7EB0D /* MaoEncouragementCatalogTests.swift */,
+				EECB988217B5BC859E95B3B5 /* MaoQuoteCatalogTests.swift */,
+				F04C92798AF7D704B3C2B564 /* ModelDefaultsTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		D7243DB3E9C1633AB69B8EE2 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8EBE263306B4CF5E8FCB39E9 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D7DCFCCE8AEB996B3271656F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				90DEA8809A3B7613CDE590B6 /* HomelandWidgetWidgets.entitlements */,
+				7F3491E8D045D6D3F79905D0 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DCE663B539ACF43C6E436402 = {
+			isa = PBXGroup;
+			children = (
+				2B7DBFC102E2870B146EF718 /* App */,
+				DDAD41BCD7251146B70D2165 /* Features */,
+				D7243DB3E9C1633AB69B8EE2 /* Resources */,
+				1814826189EE95CAEB3BD661 /* Shared */,
+				D410DED3D16BD16D2263CECE /* Tests */,
+				3B90F2BFEE6EBA29C3DB625F /* Widgets */,
+				5E5F41EA00A497AD896985C1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DDAD41BCD7251146B70D2165 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				7B6D8C7474AD2718F4495FA8 /* Gallery */,
+				3CFEC7D112389A220E9EC024 /* Preview */,
+				9B6CC53CBD94791554993059 /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		66DF6455B5D6E287FC7F23CE /* HomelandWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 57622A91F1DBD2E874586427 /* Build configuration list for PBXNativeTarget "HomelandWidget" */;
+			buildPhases = (
+				FF322C4713344FC5497DDB03 /* Sources */,
+				72E8911BCBA11DF200FCF13B /* Resources */,
+				E80B1103DD9AA6A61E6F617C /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				16DE21D155A990F2A03C9DC5 /* PBXTargetDependency */,
+			);
+			name = HomelandWidget;
+			packageProductDependencies = (
+			);
+			productName = HomelandWidget;
+			productReference = 8E85A10FDDEE0D2977F64614 /* HomelandWidget.app */;
+			productType = "com.apple.product-type.application";
+		};
+		962EA007DE053479C2B901A9 /* HomelandWidgetTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D913EA464AE892362D57E4BE /* Build configuration list for PBXNativeTarget "HomelandWidgetTests" */;
+			buildPhases = (
+				634E2BA68CB38A0B348BDE01 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HomelandWidgetTests;
+			packageProductDependencies = (
+			);
+			productName = HomelandWidgetTests;
+			productReference = 4FDA55D06B862D3FECE766B9 /* HomelandWidgetTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A5A707B9FBDC930EE3A348E5 /* HomelandWidgetWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4119482D601B33BE75D9977E /* Build configuration list for PBXNativeTarget "HomelandWidgetWidgets" */;
+			buildPhases = (
+				EAB4CE981F01740683D8DFB0 /* Sources */,
+				F518CF6D86BEF8B063B78C64 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HomelandWidgetWidgets;
+			packageProductDependencies = (
+			);
+			productName = HomelandWidgetWidgets;
+			productReference = A23C90159DB6399FF9634D42 /* HomelandWidgetWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8A7E748228D55418368C9C9E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					66DF6455B5D6E287FC7F23CE = {
+						DevelopmentTeam = RD844FU9Q2;
+						ProvisioningStyle = Automatic;
+					};
+					962EA007DE053479C2B901A9 = {
+						DevelopmentTeam = RD844FU9Q2;
+						ProvisioningStyle = Automatic;
+					};
+					A5A707B9FBDC930EE3A348E5 = {
+						DevelopmentTeam = RD844FU9Q2;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D1D875E3F1C5F4CD6F84AABB /* Build configuration list for PBXProject "HomelandWidget" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = DCE663B539ACF43C6E436402;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				66DF6455B5D6E287FC7F23CE /* HomelandWidget */,
+				962EA007DE053479C2B901A9 /* HomelandWidgetTests */,
+				A5A707B9FBDC930EE3A348E5 /* HomelandWidgetWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		72E8911BCBA11DF200FCF13B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				730E7D40751D9F3118231F06 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F518CF6D86BEF8B063B78C64 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0B04820BD02FCC58754EBE4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		634E2BA68CB38A0B348BDE01 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D1D49F26AEA13E8EB2560DB2 /* FestivalCalendar.swift in Sources */,
+				4FDF41F502C693BDC2E3DE3C /* FestivalCalendarTests.swift in Sources */,
+				0AEC480D592896743209AF84 /* HeroVisualMetrics.swift in Sources */,
+				6B9AE4D4E82796388E841A0D /* HeroVisualMetricsTests.swift in Sources */,
+				4CD3C93FF05EC4BCE3626218 /* HomelandAsset.swift in Sources */,
+				77B6BEEE3E21C368495DC3F4 /* HomelandSymbol.swift in Sources */,
+				6BB952D1202C484EEB38D967 /* HomelandSymbolMark.swift in Sources */,
+				DF67DCD96C322000E50BA583 /* HomelandWidgetCard.swift in Sources */,
+				2832AEA98EAB679ABD5F790D /* HomelandWidgetSurfaceChrome.swift in Sources */,
+				63E8170048CA13E0C8F4568D /* HomelandWidgetTextContent.swift in Sources */,
+				579F750649D034E23226106D /* HomelandWidgetTextureBackground.swift in Sources */,
+				2C6914E9D96DB45D6EC23F12 /* InfoMode.swift in Sources */,
+				3BF22E406D8CD203E89B9B09 /* MaoEncouragementCatalog.swift in Sources */,
+				7890DB8EEA03D0B93BDB8CD2 /* MaoEncouragementCatalogTests.swift in Sources */,
+				95AFCE72D08C65A11085E5CD /* MaoQuote.swift in Sources */,
+				B6B7DF99ADE9CF3C84295954 /* MaoQuoteCatalogTests.swift in Sources */,
+				F972721324691A80302679DD /* ModelDefaultsTests.swift in Sources */,
+				6C7AD82D30A704C5F7FC81DE /* QuoteOverlayMetrics.swift in Sources */,
+				E97E73FFE339D60988F24A12 /* ScaledWidgetPreview.swift in Sources */,
+				F76E24539067556BD4EF6FA1 /* ThemeStyle.swift in Sources */,
+				35205D148FFF8E14A9032342 /* VisualStyle.swift in Sources */,
+				2421A242B9D0F7406B06D026 /* WidgetChromeMetrics.swift in Sources */,
+				5CAB8EBBD08EAE2231703740 /* WidgetLayout.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EAB4CE981F01740683D8DFB0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DF63EC8E9726516071472870 /* FestivalCalendar.swift in Sources */,
+				20D005B00C3CBCC61C0FF80D /* HeroVisualMetrics.swift in Sources */,
+				B057B95911AFAA84A48233C8 /* HomelandAsset.swift in Sources */,
+				6EF5C7266311B330A1E9ACE0 /* HomelandSymbol.swift in Sources */,
+				0628BAEB18B2139B3DAE692B /* HomelandSymbolMark.swift in Sources */,
+				970083CEB2C6A66EC8BCBF97 /* HomelandTimelineProvider.swift in Sources */,
+				C7051EC531275D59682A4FB3 /* HomelandWidgetBundle.swift in Sources */,
+				D561143D10897BA72EF1AA73 /* HomelandWidgetCard.swift in Sources */,
+				F29AD00AC27C524F0399E8C6 /* HomelandWidgetIntent.swift in Sources */,
+				A77E4A57EAAFAB0C3B293C0B /* HomelandWidgetSurfaceChrome.swift in Sources */,
+				E4AAD09939A564EA2B906992 /* HomelandWidgetTextContent.swift in Sources */,
+				4566B3BCF9A531589765B23E /* HomelandWidgetTextureBackground.swift in Sources */,
+				411E5DDE4BF0A21B14B5059E /* InfoMode.swift in Sources */,
+				FA1B03528B7CE75AD43375EB /* MaoEncouragementCatalog.swift in Sources */,
+				C6A18BE3E961D612D1718363 /* MaoQuote.swift in Sources */,
+				9178CBD89BADC6FB76D0E981 /* QuoteOverlayMetrics.swift in Sources */,
+				60FE29A358CB5CFF4428EBDD /* ScaledWidgetPreview.swift in Sources */,
+				F2D2B905E004D645F9DFE7E6 /* ThemeStyle.swift in Sources */,
+				8B2103229412F15CDA185904 /* VisualStyle.swift in Sources */,
+				D2032D7814DA9D26DF16E0AA /* WidgetChromeMetrics.swift in Sources */,
+				3F669D9E986AD4052EAC080A /* WidgetLayout.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FF322C4713344FC5497DDB03 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9022C2D79CC28200E7643D2C /* FestivalCalendar.swift in Sources */,
+				AF3EC08ACB718FB2D8CDDF58 /* GalleryView.swift in Sources */,
+				4F183530571DD4BAEB0AB64E /* HeroVisualMetrics.swift in Sources */,
+				559937C6D26C97BB86C7764D /* HomelandAsset.swift in Sources */,
+				0125415379CD843BE2F8C707 /* HomelandSymbol.swift in Sources */,
+				1D192E497F5F046311662F9A /* HomelandSymbolMark.swift in Sources */,
+				1486BA724BACA72BFB541A19 /* HomelandWidgetApp.swift in Sources */,
+				868FFC899F464F1DCDC6A15E /* HomelandWidgetCard.swift in Sources */,
+				B3D5894263F0AE187D7284A1 /* HomelandWidgetSurfaceChrome.swift in Sources */,
+				DD750312207ECCC928A60917 /* HomelandWidgetTextContent.swift in Sources */,
+				AF30430DAF55B38CDE929CFA /* HomelandWidgetTextureBackground.swift in Sources */,
+				5D7B62A5858AE367ED9586CD /* InfoMode.swift in Sources */,
+				747DA62C13C8AEEC78E690DC /* MaoEncouragementCatalog.swift in Sources */,
+				287CF6662BD1152AF8F29A87 /* MaoQuote.swift in Sources */,
+				EAE9823DEA50255C71016575 /* PreviewView.swift in Sources */,
+				C24E6FB6751D261304E4C9F4 /* QuoteOverlayMetrics.swift in Sources */,
+				AB930B3507385EB41D705E57 /* RootView.swift in Sources */,
+				0D21ECCB6D56F1ED4FD42113 /* ScaledWidgetPreview.swift in Sources */,
+				B0F54B683AFEA6CDCD1D7B97 /* ThemeSettingsView.swift in Sources */,
+				82B2730F1336FE262BFBB18C /* ThemeStyle.swift in Sources */,
+				663F1B799D53CFA0DE34EBF6 /* VisualStyle.swift in Sources */,
+				BBA7A06065E6721176D1817D /* WidgetChromeMetrics.swift in Sources */,
+				881FA7127D644834F9F18C3D /* WidgetLayout.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		16DE21D155A990F2A03C9DC5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A5A707B9FBDC930EE3A348E5 /* HomelandWidgetWidgets */;
+			targetProxy = 2A77691F8C50C5833BE5738C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1688796BA0C073BE80B324DA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Widgets/Resources/HomelandWidgetWidgets.entitlements;
+				ENABLE_PREVIEWS = YES;
+				EXECUTABLE_NAME = HomelandWidgetWidgets;
+				INFOPLIST_FILE = Widgets/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.HomelandWidget.widgets;
+				PRODUCT_MODULE_NAME = HomelandWidgetWidgets;
+				PRODUCT_NAME = "山河屏小组件";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1B431E107A8BE6EFB286E5EC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				DEVELOPMENT_TEAM = RD844FU9Q2;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		1BA5BEB4F8105C796DFAA9E1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App/Resources/HomelandWidget.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				EXECUTABLE_NAME = HomelandWidget;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.HomelandWidget;
+				PRODUCT_MODULE_NAME = HomelandWidget;
+				PRODUCT_NAME = "山河屏";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2E4BC486C133BE70501F6313 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.HomelandWidget.tests;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		523FF762AB55415D7B5D3C60 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = "zh-Hans";
+				DEVELOPMENT_TEAM = RD844FU9Q2;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		55CCBAAAE6D551BD1A8A4535 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.HomelandWidget.tests;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5B2B5BFB86C8A11AA8A5A172 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Widgets/Resources/HomelandWidgetWidgets.entitlements;
+				ENABLE_PREVIEWS = YES;
+				EXECUTABLE_NAME = HomelandWidgetWidgets;
+				INFOPLIST_FILE = Widgets/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.HomelandWidget.widgets;
+				PRODUCT_MODULE_NAME = HomelandWidgetWidgets;
+				PRODUCT_NAME = "山河屏小组件";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D87CD0ADD691BF69074F564D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App/Resources/HomelandWidget.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				EXECUTABLE_NAME = HomelandWidget;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.HomelandWidget;
+				PRODUCT_MODULE_NAME = HomelandWidget;
+				PRODUCT_NAME = "山河屏";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4119482D601B33BE75D9977E /* Build configuration list for PBXNativeTarget "HomelandWidgetWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B2B5BFB86C8A11AA8A5A172 /* Debug */,
+				1688796BA0C073BE80B324DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		57622A91F1DBD2E874586427 /* Build configuration list for PBXNativeTarget "HomelandWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D87CD0ADD691BF69074F564D /* Debug */,
+				1BA5BEB4F8105C796DFAA9E1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D1D875E3F1C5F4CD6F84AABB /* Build configuration list for PBXProject "HomelandWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				523FF762AB55415D7B5D3C60 /* Debug */,
+				1B431E107A8BE6EFB286E5EC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D913EA464AE892362D57E4BE /* Build configuration list for PBXNativeTarget "HomelandWidgetTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				55CCBAAAE6D551BD1A8A4535 /* Debug */,
+				2E4BC486C133BE70501F6313 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8A7E748228D55418368C9C9E /* Project object */;
+}

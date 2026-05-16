@@ -1,0 +1,13 @@
+{
+  "images" : [
+    {
+      "filename" : "official_party_emblem.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
