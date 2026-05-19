@@ -87,7 +87,7 @@ struct HomelandWidgetCard: View {
         let infoMetrics = !hasMaoQuote && infoText != nil ? InfoOverlayMetrics(size: size, sizeClass: sizeClass) : nil
 
         ZStack {
-            heroVisual(size: size, metrics: heroMetrics)
+            heroVisual(size: size, sizeClass: sizeClass, metrics: heroMetrics)
 
             if let quoteMetrics {
                 quoteOverlay(metrics: quoteMetrics, sizeClass: sizeClass)
@@ -99,21 +99,9 @@ struct HomelandWidgetCard: View {
         .clipped()
     }
 
-    private func heroVisual(size: CGSize, metrics: HeroVisualMetrics) -> some View {
+    private func heroVisual(size: CGSize, sizeClass: WidgetCardSizeClass, metrics: HeroVisualMetrics) -> some View {
         ZStack {
             HomelandBackdrop(asset: asset, renderStyle: renderStyle)
-
-            HeroSymbolBackdropLayer(symbol: asset.symbol, renderStyle: renderStyle)
-
-            LinearGradient(
-                colors: [
-                    .black.opacity(metrics.topShadeOpacity),
-                    .clear,
-                    .black.opacity(metrics.bottomShadeOpacity)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
 
             HomelandSymbolMark(symbol: asset.symbol, renderStyle: renderStyle)
                 .frame(width: metrics.subjectRect.width, height: metrics.subjectRect.height)
@@ -146,15 +134,7 @@ struct HomelandWidgetCard: View {
             .frame(maxWidth: .infinity, alignment: metrics.contentAlignment)
             .padding(metrics.innerInsets)
         }
-        .background(
-            RoundedRectangle(cornerRadius: metrics.cornerRadius, style: .continuous)
-                .fill(Color.black.opacity(overlayBackgroundOpacity(metrics.backgroundOpacity)))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: metrics.cornerRadius, style: .continuous)
-                .stroke(Color.white.opacity(0.12), lineWidth: 0.5)
-        )
-        .shadow(color: .black.opacity(0.22), radius: 10, y: 4)
+        .shadow(color: .black.opacity(0.45), radius: 4, y: 2)
     }
 
     @ViewBuilder
@@ -168,14 +148,7 @@ struct HomelandWidgetCard: View {
                 .allowsTightening(true)
                 .padding(metrics.innerInsets)
                 .frame(width: metrics.overlayRect.width, height: metrics.overlayRect.height, alignment: .leading)
-                .background(
-                    RoundedRectangle(cornerRadius: metrics.cornerRadius, style: .continuous)
-                        .fill(Color.black.opacity(overlayBackgroundOpacity(metrics.backgroundOpacity)))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: metrics.cornerRadius, style: .continuous)
-                        .stroke(Color.white.opacity(0.10), lineWidth: 0.5)
-                )
+                .shadow(color: .black.opacity(0.45), radius: 3, y: 1)
                 .position(x: metrics.overlayRect.midX, y: metrics.overlayRect.midY)
                 .widgetAccentable(renderStyle.usesHighVisibilityContent)
         }
@@ -664,6 +637,7 @@ struct HomelandWidgetCard: View {
                 .multilineTextAlignment(textAlignment)
                 .fixedSize(horizontal: false, vertical: true)
                 .layoutPriority(5)
+                .shadow(color: .black.opacity(0.50), radius: 3, y: 1)
 
             if showsAttribution {
                 Text(quote.authorAttribution)
@@ -673,6 +647,7 @@ struct HomelandWidgetCard: View {
                     .minimumScaleFactor(0.45)
                     .allowsTightening(true)
                     .layoutPriority(1)
+                    .shadow(color: .black.opacity(0.46), radius: 2, y: 1)
             }
 
             if showsEncouragement, let encouragementText {
@@ -685,6 +660,7 @@ struct HomelandWidgetCard: View {
                     .multilineTextAlignment(textAlignment)
                     .fixedSize(horizontal: false, vertical: encouragementLineLimit == nil)
                     .layoutPriority(2)
+                    .shadow(color: .black.opacity(0.50), radius: 3, y: 1)
             }
         }
     }
@@ -766,9 +742,6 @@ struct HomelandWidgetCard: View {
         }
     }
 
-    private func overlayBackgroundOpacity(_ baseOpacity: Double) -> Double {
-        renderStyle.usesHighVisibilityContent ? min(0.76, baseOpacity + 0.16) : baseOpacity
-    }
 }
 
 private struct QuoteBlockStyle {
@@ -787,44 +760,6 @@ private struct QuoteBlockStyle {
     let showsAttribution: Bool
     let showsEncouragement: Bool
     let requiresEncouragement: Bool
-}
-
-private struct HeroSymbolBackdropLayer: View {
-    let symbol: HomelandSymbol
-    let renderStyle: HomelandWidgetRenderStyle
-
-    var body: some View {
-        GeometryReader { proxy in
-            HomelandSymbolMark(symbol: symbol, contentMode: .fill, renderStyle: renderStyle)
-                .frame(width: proxy.size.width, height: proxy.size.height)
-                .scaleEffect(backdropScale)
-                .blur(radius: blurRadius)
-                .opacity(opacity)
-                .saturation(renderStyle == .fullColor ? 1.08 : 0.92)
-                .accessibilityHidden(true)
-                .widgetAccentable(false)
-        }
-        .clipped()
-    }
-
-    private var opacity: Double {
-        switch renderStyle {
-        case .fullColor:
-            symbol.isWideMark ? 0.36 : 0.26
-        case .accented:
-            symbol.isWideMark ? 0.24 : 0.18
-        case .vibrant:
-            symbol.isWideMark ? 0.20 : 0.15
-        }
-    }
-
-    private var blurRadius: CGFloat {
-        renderStyle == .fullColor ? 12 : 10
-    }
-
-    private var backdropScale: CGFloat {
-        symbol.isWideMark ? 1.04 : 1.10
-    }
 }
 
 private struct HomelandBackdrop: View {

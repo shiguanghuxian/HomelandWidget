@@ -10,7 +10,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
+    CURRENT_PROJECT_VERSION: "2"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: RD844FU9Q2
     DEVELOPMENT_LANGUAGE: zh-Hans
@@ -36,7 +36,7 @@ targets:
         PRODUCT_NAME: 山河屏
         PRODUCT_MODULE_NAME: HomelandWidget
         EXECUTABLE_NAME: HomelandWidget
-        PRODUCT_BUNDLE_IDENTIFIER: com.shiguanghuxian.HomelandWidget
+        PRODUCT_BUNDLE_IDENTIFIER: cn.zuoxiupeng.HomelandWidget
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_PREVIEWS: YES
         CODE_SIGN_ENTITLEMENTS[sdk=macosx*]: App/Resources/HomelandWidget.entitlements
@@ -47,7 +47,14 @@ targets:
         CFBundleName: 山河屏
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        NSHumanReadableCopyright: Copyright (c) 2026 HomelandWidget.
+        LSApplicationCategoryType: public.app-category.utilities
+        NSHumanReadableCopyright: Copyright (c) 2026 zuoxiupeng. zuoxiupeng@live.com
+        NSPhotoLibraryAddUsageDescription: 用于将生成的山河屏壁纸保存到相册，方便设置为系统壁纸。
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         UILaunchScreen:
           UIColorName: LaunchBackground
         NSSupportsAutomaticGraphicsSwitching: true
@@ -63,10 +70,10 @@ targets:
       - path: Resources/Assets.xcassets
     settings:
       base:
-        PRODUCT_NAME: 山河屏小组件
+        PRODUCT_NAME: HomelandWidgetWidgets
         PRODUCT_MODULE_NAME: HomelandWidgetWidgets
         EXECUTABLE_NAME: HomelandWidgetWidgets
-        PRODUCT_BUNDLE_IDENTIFIER: com.shiguanghuxian.HomelandWidget.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: cn.zuoxiupeng.HomelandWidget.widgets
         APPLICATION_EXTENSION_API_ONLY: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
         ENABLE_PREVIEWS: YES
@@ -91,7 +98,7 @@ targets:
       - path: Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.shiguanghuxian.HomelandWidget.tests
+        PRODUCT_BUNDLE_IDENTIFIER: cn.zuoxiupeng.HomelandWidget.tests
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGNING_ALLOWED: NO
 schemes:

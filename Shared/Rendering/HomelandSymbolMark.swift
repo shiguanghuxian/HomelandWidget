@@ -22,18 +22,18 @@ struct HomelandSymbolMark: View {
                     .renderingMode(.original)
                     .resizable()
 
-                switch contentMode {
-                case .fit:
-                    fullColorProtectedImage(image)
-                        .aspectRatio(symbol.officialAspectRatio, contentMode: .fit)
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                        .clipped()
-                case .fill:
-                    fullColorProtectedImage(image)
-                        .aspectRatio(symbol.officialAspectRatio, contentMode: .fill)
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                        .clipped()
+                ZStack {
+                    switch contentMode {
+                    case .fit:
+                        fullColorProtectedImage(image)
+                            .scaledToFit()
+                    case .fill:
+                        fullColorProtectedImage(image)
+                            .scaledToFill()
+                    }
                 }
+                .frame(width: proxy.size.width, height: proxy.size.height, alignment: .center)
+                .clipped()
             }
         } else {
             EmptyView()

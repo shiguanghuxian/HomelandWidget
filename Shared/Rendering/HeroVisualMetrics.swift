@@ -3,8 +3,6 @@ import SwiftUI
 
 struct HeroVisualMetrics {
     let subjectRect: CGRect
-    let topShadeOpacity: Double
-    let bottomShadeOpacity: Double
 
     init(
         size: CGSize,
@@ -13,8 +11,7 @@ struct HeroVisualMetrics {
         hasTextOverlay: Bool
     ) {
         let aspectRatio = symbol.officialAspectRatio
-        let safeInsets = Self.subjectSafeInsets(sizeClass: sizeClass, symbol: symbol)
-        let safeRect = CGRect(origin: .zero, size: size).inset(by: safeInsets)
+        let safeRect = Self.visibleSafeRect(size: size, sizeClass: sizeClass, symbol: symbol)
         let base = max(0, min(safeRect.width / aspectRatio, safeRect.height) * Self.subjectScale(
             sizeClass: sizeClass,
             symbol: symbol
@@ -27,35 +24,75 @@ struct HeroVisualMetrics {
             width: subjectSize.width,
             height: subjectSize.height
         )
+    }
 
-        topShadeOpacity = hasTextOverlay ? 0.14 : 0.06
-        bottomShadeOpacity = hasTextOverlay ? 0.46 : 0.20
+    static func subjectSafeInsets(size: CGSize, sizeClass: WidgetCardSizeClass, symbol: HomelandSymbol) -> EdgeInsets {
+        let cornerRadius = visibleCornerRadius(size: size, sizeClass: sizeClass)
+        let inset: CGFloat
+
+        if sizeClass == .small {
+            inset = ceil(cornerRadius * 0.58) + 7
+        } else if isExtraLargeSize(size) {
+            inset = ceil(cornerRadius * 0.40) + 5
+        } else if sizeClass == .large {
+            inset = ceil(cornerRadius * 0.52) + 7
+        } else {
+            inset = ceil(cornerRadius * 0.36) + 3
+        }
+
+        let symbolInset = symbol.isWideMark ? inset : inset + emblemInsetAdjustment(size: size, sizeClass: sizeClass)
+
+        return EdgeInsets(top: symbolInset, leading: symbolInset, bottom: symbolInset, trailing: symbolInset)
+    }
+
+    static func visibleSafeRect(size: CGSize, sizeClass: WidgetCardSizeClass, symbol: HomelandSymbol) -> CGRect {
+        CGRect(origin: .zero, size: size).inset(by: subjectSafeInsets(size: size, sizeClass: sizeClass, symbol: symbol))
     }
 
     static func subjectSafeInsets(sizeClass: WidgetCardSizeClass, symbol: HomelandSymbol) -> EdgeInsets {
-        switch sizeClass {
-        case .small:
-            return EdgeInsets(top: 22, leading: 22, bottom: 22, trailing: 22)
-        case .medium:
-            return symbol.isWideMark
-                ? EdgeInsets(top: 24, leading: 30, bottom: 24, trailing: 30)
-                : EdgeInsets(top: 26, leading: 30, bottom: 26, trailing: 30)
-        case .large:
-            return symbol.isWideMark
-                ? EdgeInsets(top: 32, leading: 38, bottom: 32, trailing: 38)
-                : EdgeInsets(top: 36, leading: 38, bottom: 36, trailing: 38)
-        }
+        subjectSafeInsets(size: representativeSize(for: sizeClass), sizeClass: sizeClass, symbol: symbol)
     }
 
     static func subjectScale(sizeClass: WidgetCardSizeClass, symbol: HomelandSymbol) -> CGFloat {
+        1.0
+    }
+
+    private static func visibleCornerRadius(size: CGSize, sizeClass: WidgetCardSizeClass) -> CGFloat {
+        if isExtraLargeSize(size) {
+            return 32
+        }
+
         switch sizeClass {
         case .small:
-            return symbol.isWideMark ? 0.86 : 0.84
+            return 24
         case .medium:
-            return symbol.isWideMark ? 0.90 : 0.88
+            return 26
         case .large:
-            return symbol.isWideMark ? 0.90 : 0.88
+            return 30
         }
+    }
+
+    private static func representativeSize(for sizeClass: WidgetCardSizeClass) -> CGSize {
+        switch sizeClass {
+        case .small:
+            return CGSize(width: 170, height: 170)
+        case .medium:
+            return CGSize(width: 360, height: 170)
+        case .large:
+            return CGSize(width: 360, height: 376)
+        }
+    }
+
+    private static func isExtraLargeSize(_ size: CGSize) -> Bool {
+        size.width >= 700 && size.height >= 300
+    }
+
+    private static func emblemInsetAdjustment(size: CGSize, sizeClass: WidgetCardSizeClass) -> CGFloat {
+        if sizeClass == .small || (sizeClass == .large && !isExtraLargeSize(size)) {
+            return 3
+        }
+
+        return 0
     }
 }
 
@@ -66,8 +103,6 @@ extension HomelandSymbol {
             1024.0 / 683.0
         case .youngPioneersFlag:
             1024.0 / 768.0
-        case .redScarf:
-            579.0 / 448.0
         case .nationalEmblem, .partyEmblem:
             1.0
         case .youngPioneersEmblem:
@@ -77,7 +112,7 @@ extension HomelandSymbol {
 
     var isWideMark: Bool {
         switch self {
-        case .nationalFlag, .partyFlag, .youngPioneersFlag, .redScarf:
+        case .nationalFlag, .partyFlag, .youngPioneersFlag:
             true
         case .nationalEmblem, .partyEmblem, .youngPioneersEmblem:
             false

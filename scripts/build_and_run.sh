@@ -9,6 +9,7 @@ APP_BUNDLE_ID="com.shiguanghuxian.HomelandWidget"
 WIDGET_BUNDLE_ID="com.shiguanghuxian.HomelandWidget.widgets"
 APP_PROCESS="HomelandWidget"
 LEGACY_APP_NAME="HomelandWidget.app"
+LOCALIZED_APP_NAME="山河屏.app"
 LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister"
 
 usage() {
@@ -43,6 +44,10 @@ unregister_stale_debug_apps() {
     "$ROOT_DIR/build/DerivedData/Build/Products/Debug/山河屏.app"
     "$ROOT_DIR/build/DerivedData/Build/Products/Release/HomelandWidget.app"
     "$ROOT_DIR/build/DerivedData/Build/Products/Release/山河屏.app"
+    "$ROOT_DIR/build/DerivedData-mac/Build/Products/Debug/HomelandWidget.app"
+    "$ROOT_DIR/build/DerivedData-mac/Build/Products/Debug/山河屏.app"
+    "$ROOT_DIR/build/DerivedData-mac/Build/Products/Release/HomelandWidget.app"
+    "$ROOT_DIR/build/DerivedData-mac/Build/Products/Release/山河屏.app"
     "$ROOT_DIR/build/UnsignedDerivedData/Build/Products/Debug/HomelandWidget.app"
     "$ROOT_DIR/build/UnsignedDerivedData/Build/Products/Debug/山河屏.app"
   )
@@ -56,6 +61,10 @@ unregister_stale_debug_apps() {
   while IFS= read -r app_path; do
     "$LSREGISTER" -u "$app_path" >/dev/null 2>&1 || true
   done < <(find "$HOME/Library/Developer/Xcode/DerivedData" -path "*/Build/Products/*/$LEGACY_APP_NAME" -type d 2>/dev/null)
+
+  while IFS= read -r app_path; do
+    "$LSREGISTER" -u "$app_path" >/dev/null 2>&1 || true
+  done < <(find "$HOME/Library/Developer/Xcode/DerivedData" -path "*/Build/Products/*/$LOCALIZED_APP_NAME" -type d 2>/dev/null)
 }
 
 print_widget_registration_hint() {

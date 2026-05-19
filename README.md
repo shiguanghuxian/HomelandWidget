@@ -1,11 +1,12 @@
 # HomelandWidget 山河屏
 
-`HomelandWidget` 是一个 SwiftUI + WidgetKit 多平台小组件应用，中文名为“山河屏”。第一版面向 iOS 17 和 macOS 14，提供国旗、国徽、党旗、党徽、少先队队旗、少先队队徽和红领巾主题的小组件展示。
+`HomelandWidget` 是一个 SwiftUI + WidgetKit 多平台小组件应用，中文名为“山河屏”。第一版面向 iOS 17 和 macOS 14，提供国旗、国徽、党旗、党徽、少先队队旗、少先队队徽的小组件和壁纸展示。
 
 ## 本地构建
 
 ```bash
 scripts/download_official_assets.sh
+scripts/download_scenic_assets.sh
 scripts/generate_assets.swift
 xcodegen
 scripts/build_and_run.sh --verify
@@ -53,5 +54,7 @@ scripts/build_and_run.sh --refresh-widgets
 ## 素材原则
 
 - App 图标使用山河、屏幕和红金光影抽象图形，不使用国徽、党徽、党旗等作为商标元素。
-- 国旗、国徽、党旗、党徽、少先队队旗、少先队队徽和红领巾均使用官方来源图片层。
-- 小组件主视觉使用本地生成的山河背景和光影，官方标志层保持独立，不做重绘、滤镜、变形或阴影。
+- 国旗、国徽、党旗、党徽、少先队队旗、少先队队徽均使用官方来源图片层。
+- 小组件主视觉使用旗帜类山河背景、徽章类古迹背景和光影，官方标志层保持独立，不做重绘、滤镜、变形或阴影。
+- 壁纸功能复用同一批山河/古迹背景，支持主体位置、大小和背景模糊程度调整；导出时按当前设备屏幕像素生成图片。
+- 真实照片背景通过 `scripts/download_scenic_assets.sh` 下载到 `Resources/Scenic/`，来源和授权记录在 `Resources/Scenic/SOURCES.md`；也可手动替换同名 `.jpg`、`.jpeg` 或 `.png` 后重新运行 `scripts/generate_assets.swift`。

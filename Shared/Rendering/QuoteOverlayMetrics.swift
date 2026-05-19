@@ -10,7 +10,6 @@ struct QuoteOverlayMetrics {
     let textAlignment: TextAlignment
     let contentAlignment: Alignment
     let cornerRadius: CGFloat
-    let backgroundOpacity: Double
 
     init(size: CGSize, sizeClass: WidgetCardSizeClass, preferredAvoidRect: CGRect? = nil) {
         let candidate = Self.bestCandidate(
@@ -28,21 +27,18 @@ struct QuoteOverlayMetrics {
             textAlignment = .center
             contentAlignment = .center
             cornerRadius = 8
-            backgroundOpacity = 0.52
         case .medium:
             innerInsets = EdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10)
             textHorizontalAlignment = .leading
             textAlignment = .leading
             contentAlignment = .leading
             cornerRadius = 9
-            backgroundOpacity = 0.56
         case .large:
             innerInsets = EdgeInsets(top: 10, leading: 12, bottom: 10, trailing: 12)
             textHorizontalAlignment = .leading
             textAlignment = .leading
             contentAlignment = .leading
             cornerRadius = 10
-            backgroundOpacity = 0.54
         }
 
         contentSize = CGSize(
@@ -195,24 +191,20 @@ struct InfoOverlayMetrics {
     let overlayRect: CGRect
     let innerInsets: EdgeInsets
     let cornerRadius: CGFloat
-    let backgroundOpacity: Double
 
     init(size: CGSize, sizeClass: WidgetCardSizeClass) {
         switch sizeClass {
         case .small:
             innerInsets = EdgeInsets(top: 5, leading: 7, bottom: 5, trailing: 7)
             cornerRadius = 7
-            backgroundOpacity = 0.42
             overlayRect = Self.bottomLeadingRect(size: size, widthRatio: 0.66, minWidth: 96, maxWidth: 126, height: 28, inset: 10)
         case .medium:
             innerInsets = EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10)
             cornerRadius = 8
-            backgroundOpacity = 0.42
             overlayRect = Self.bottomLeadingRect(size: size, widthRatio: 0.42, minWidth: 132, maxWidth: 168, height: 32, inset: 12)
         case .large:
             innerInsets = EdgeInsets(top: 7, leading: 10, bottom: 7, trailing: 10)
             cornerRadius = 8
-            backgroundOpacity = 0.42
             overlayRect = Self.bottomLeadingRect(size: size, widthRatio: 0.36, minWidth: 150, maxWidth: 220, height: 34, inset: 16)
         }
     }

@@ -9,7 +9,7 @@ struct HomelandWidgetBundle: WidgetBundle {
 }
 
 struct HomelandGlanceWidget: Widget {
-    let kind = "com.shiguanghuxian.HomelandWidget.glance"
+    let kind = HomelandWidgetKind.glance
 
     var body: some WidgetConfiguration {
 #if os(macOS)
@@ -21,7 +21,7 @@ struct HomelandGlanceWidget: Widget {
             HomelandWidgetEntryView(entry: entry)
         }
         .configurationDisplayName("山河屏")
-        .description("展示标准标志、主题视觉与日期节日。")
+        .description("展示标准标志、背景风格与日期节日。")
         .supportedFamilies(Self.supportedFamilies)
         .contentMarginsDisabled()
         .containerBackgroundRemovable(false)
@@ -34,7 +34,7 @@ struct HomelandGlanceWidget: Widget {
             HomelandWidgetEntryView(entry: entry)
         }
         .configurationDisplayName("山河屏")
-        .description("展示标准标志、主题视觉与日期节日。")
+        .description("展示标准标志、背景风格与日期节日。")
         .supportedFamilies(Self.supportedFamilies)
         .contentMarginsDisabled()
 #endif

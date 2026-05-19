@@ -10,8 +10,7 @@ extension HomelandSymbol: AppEnum {
         .partyFlag: "党旗",
         .partyEmblem: "党徽",
         .youngPioneersFlag: "少先队队旗",
-        .youngPioneersEmblem: "少先队队徽",
-        .redScarf: "红领巾"
+        .youngPioneersEmblem: "少先队队徽"
     ]
 }
 
@@ -23,17 +22,6 @@ extension VisualStyle: AppEnum {
         .landscapeLight: "山河光影",
         .festival: "节日礼赞",
         .youthClean: "青少年清新"
-    ]
-}
-
-extension ThemeStyle: AppEnum {
-    static var typeDisplayRepresentation: TypeDisplayRepresentation = "主题"
-    static var caseDisplayRepresentations: [ThemeStyle: DisplayRepresentation] = [
-        .system: "跟随系统",
-        .classicRedGold: "红金经典",
-        .mountainGreen: "山河青绿",
-        .nightGold: "夜幕金辉",
-        .youthBright: "少年明亮"
     ]
 }
 
@@ -59,16 +47,13 @@ extension WidgetLayout: AppEnum {
 
 struct HomelandWidgetIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "山河屏"
-    static var description = IntentDescription("选择标志、风格、主题、信息和布局。")
+    static var description = IntentDescription("选择标志、风格、信息和布局。")
 
-    @Parameter(title: "标志", default: .nationalFlag)
+    @Parameter(title: "标志", default: .nationalEmblem)
     var symbol: HomelandSymbol
 
     @Parameter(title: "风格", default: .landscapeLight)
     var style: VisualStyle
-
-    @Parameter(title: "主题", default: .classicRedGold)
-    var theme: ThemeStyle
 
     @Parameter(title: "信息", default: .festival)
     var infoMode: InfoMode

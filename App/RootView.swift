@@ -11,14 +11,14 @@ enum AppSection: String, CaseIterable, Identifiable {
         switch self {
         case .gallery: "素材库"
         case .preview: "预览"
-        case .settings: "主题"
+        case .settings: "设置"
         }
     }
 
     var systemImage: String {
         switch self {
         case .gallery: "square.grid.2x2"
-        case .preview: "rectangle.inset.filled"
+        case .preview: "rectangle.on.rectangle"
         case .settings: "slider.horizontal.3"
         }
     }
@@ -26,18 +26,27 @@ enum AppSection: String, CaseIterable, Identifiable {
 
 struct RootView: View {
     @State private var selectedSection: AppSection = .gallery
-    @State private var selectedSymbol: HomelandSymbol = .nationalFlag
+    @State private var selectedSymbol: HomelandSymbol = .nationalEmblem
     @State private var selectedStyle: VisualStyle = .landscapeLight
-    @State private var selectedTheme: ThemeStyle = .classicRedGold
     @State private var selectedInfoMode: InfoMode = .festival
     @State private var selectedLayout: WidgetLayout = .emblemCard
     @State private var showsMaoQuote = MaoQuoteCatalog.defaultShowsQuote
+    @State private var wallpaperPlacement = WallpaperPlacement.default
+    @State private var wallpaperBackgroundBlurRadius = WallpaperRenderConfig.defaultBackgroundBlurRadius
+    @State private var wallpaperShowsSymbolBackdrop = false
 
     var body: some View {
 #if os(iOS)
         TabView {
             NavigationStack {
-                GalleryView(selectedSymbol: $selectedSymbol, selectedStyle: $selectedStyle)
+                GalleryView(
+                    selectedSymbol: $selectedSymbol,
+                    selectedStyle: $selectedStyle,
+                    wallpaperPlacement: $wallpaperPlacement,
+                    wallpaperBackgroundBlurRadius: $wallpaperBackgroundBlurRadius,
+                    wallpaperShowsSymbolBackdrop: $wallpaperShowsSymbolBackdrop,
+                    showsMaoQuote: $showsMaoQuote
+                )
             }
             .tabItem { Label(AppSection.gallery.title, systemImage: AppSection.gallery.systemImage) }
 
@@ -45,17 +54,18 @@ struct RootView: View {
                 PreviewView(
                     selectedSymbol: $selectedSymbol,
                     selectedStyle: $selectedStyle,
-                    selectedTheme: $selectedTheme,
                     selectedInfoMode: $selectedInfoMode,
                     selectedLayout: $selectedLayout,
-                    showsMaoQuote: $showsMaoQuote
+                    showsMaoQuote: $showsMaoQuote,
+                    wallpaperPlacement: $wallpaperPlacement,
+                    wallpaperBackgroundBlurRadius: $wallpaperBackgroundBlurRadius,
+                    wallpaperShowsSymbolBackdrop: $wallpaperShowsSymbolBackdrop
                 )
             }
             .tabItem { Label(AppSection.preview.title, systemImage: AppSection.preview.systemImage) }
 
             NavigationStack {
-                ThemeSettingsView(
-                    selectedTheme: $selectedTheme,
+                SettingsView(
                     selectedInfoMode: $selectedInfoMode,
                     selectedLayout: $selectedLayout,
                     showsMaoQuote: $showsMaoQuote
@@ -74,19 +84,27 @@ struct RootView: View {
         } detail: {
             switch selectedSection {
             case .gallery:
-                GalleryView(selectedSymbol: $selectedSymbol, selectedStyle: $selectedStyle)
+                GalleryView(
+                    selectedSymbol: $selectedSymbol,
+                    selectedStyle: $selectedStyle,
+                    wallpaperPlacement: $wallpaperPlacement,
+                    wallpaperBackgroundBlurRadius: $wallpaperBackgroundBlurRadius,
+                    wallpaperShowsSymbolBackdrop: $wallpaperShowsSymbolBackdrop,
+                    showsMaoQuote: $showsMaoQuote
+                )
             case .preview:
                 PreviewView(
                     selectedSymbol: $selectedSymbol,
                     selectedStyle: $selectedStyle,
-                    selectedTheme: $selectedTheme,
                     selectedInfoMode: $selectedInfoMode,
                     selectedLayout: $selectedLayout,
-                    showsMaoQuote: $showsMaoQuote
+                    showsMaoQuote: $showsMaoQuote,
+                    wallpaperPlacement: $wallpaperPlacement,
+                    wallpaperBackgroundBlurRadius: $wallpaperBackgroundBlurRadius,
+                    wallpaperShowsSymbolBackdrop: $wallpaperShowsSymbolBackdrop
                 )
             case .settings:
-                ThemeSettingsView(
-                    selectedTheme: $selectedTheme,
+                SettingsView(
                     selectedInfoMode: $selectedInfoMode,
                     selectedLayout: $selectedLayout,
                     showsMaoQuote: $showsMaoQuote

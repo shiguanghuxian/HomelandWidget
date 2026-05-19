@@ -41,4 +41,3 @@ download 'https://p1.img.cctvpic.com/photoworkspace/contentimg/2021/07/09/202107
 download 'https://p3.img.cctvpic.com/photoworkspace/contentimg/2021/07/09/2021070916203367656.png' "$OFFICIAL_DIR/party_emblem.png"
 download 'https://cdn.k618img.cn/61gqt/zqhg/201703/P020250313617581628982.png' "$OFFICIAL_DIR/young_pioneers_flag.png"
 download 'https://cdn.k618img.cn/61gqt/zqhg/201703/P020250409360649750179.png' "$OFFICIAL_DIR/young_pioneers_emblem.png"
-download 'https://cdn.k618img.cn/61gqt/bzbs/202209/W020220922419719968723.jpg' "$OFFICIAL_DIR/red_scarf.jpg"

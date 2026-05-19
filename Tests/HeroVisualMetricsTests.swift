@@ -55,6 +55,47 @@ final class HeroVisualMetricsTests: XCTestCase {
         }
     }
 
+    func testSubjectRectUsesMaximumFitInsideSafeArea() {
+        for family in WidgetChromeFamily.allCases {
+            for symbol in HomelandSymbol.allCases {
+                let metrics = HeroVisualMetrics(
+                    size: family.size,
+                    sizeClass: family.sizeClass,
+                    symbol: symbol,
+                    hasTextOverlay: true
+                )
+                let safeRect = HeroVisualMetrics.visibleSafeRect(
+                    size: family.size,
+                    sizeClass: family.sizeClass,
+                    symbol: symbol
+                )
+                let expectedHeight = min(safeRect.width / symbol.officialAspectRatio, safeRect.height)
+                let expectedWidth = expectedHeight * symbol.officialAspectRatio
+
+                XCTAssertEqual(metrics.subjectRect.width, expectedWidth, accuracy: 0.5, "\(family.rawValue) \(symbol.rawValue)")
+                XCTAssertEqual(metrics.subjectRect.height, expectedHeight, accuracy: 0.5, "\(family.rawValue) \(symbol.rawValue)")
+            }
+        }
+    }
+
+    func testSmallAndLargeUseConservativeVisibleSafeInsets() {
+        for symbol in HomelandSymbol.allCases {
+            let smallInsets = HeroVisualMetrics.subjectSafeInsets(
+                size: WidgetChromeFamily.small.size,
+                sizeClass: WidgetChromeFamily.small.sizeClass,
+                symbol: symbol
+            )
+            let largeInsets = HeroVisualMetrics.subjectSafeInsets(
+                size: WidgetChromeFamily.large.size,
+                sizeClass: WidgetChromeFamily.large.sizeClass,
+                symbol: symbol
+            )
+
+            XCTAssertGreaterThanOrEqual(smallInsets.leading, symbol.isWideMark ? 21 : 24, symbol.rawValue)
+            XCTAssertGreaterThanOrEqual(largeInsets.leading, symbol.isWideMark ? 23 : 26, symbol.rawValue)
+        }
+    }
+
     func testQuoteOverlayChoosesCandidateThatAvoidsSubjectWhenPossible() {
         for family in WidgetChromeFamily.allCases {
             for symbol in HomelandSymbol.allCases {
@@ -156,7 +197,7 @@ final class HeroVisualMetricsTests: XCTestCase {
             symbol: symbol,
             hasTextOverlay: hasTextOverlay
         )
-        let safeInsets = HeroVisualMetrics.subjectSafeInsets(sizeClass: family.sizeClass, symbol: symbol)
+        let safeInsets = HeroVisualMetrics.subjectSafeInsets(size: family.size, sizeClass: family.sizeClass, symbol: symbol)
         let rect = metrics.subjectRect
         let size = family.size
         let accuracy: CGFloat = 0.5

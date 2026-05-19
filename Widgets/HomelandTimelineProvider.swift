@@ -10,15 +10,12 @@ struct HomelandTimelineEntry: TimelineEntry {
     var asset: HomelandAsset {
         HomelandAssetCatalog.asset(
             symbol: configuration.symbol,
-            style: configuration.style,
-            theme: configuration.theme
+            style: configuration.style
         )
     }
 }
 
 struct HomelandTimelineProvider: AppIntentTimelineProvider {
-    private static let encouragementRefreshInterval: TimeInterval = 6 * 60 * 60
-
     func placeholder(in context: Context) -> HomelandTimelineEntry {
         makeEntry(date: .now, configuration: HomelandWidgetIntent())
     }
@@ -59,7 +56,7 @@ struct HomelandTimelineProvider: AppIntentTimelineProvider {
 
         while entryDate < refreshDate {
             entries.append(makeEntry(date: entryDate, configuration: configuration))
-            entryDate = entryDate.addingTimeInterval(Self.encouragementRefreshInterval)
+            entryDate = entryDate.addingTimeInterval(HomelandWidgetRefreshPolicy.encouragementRefreshInterval)
         }
 
         return entries.isEmpty ? [makeEntry(date: startDate, configuration: configuration)] : entries
