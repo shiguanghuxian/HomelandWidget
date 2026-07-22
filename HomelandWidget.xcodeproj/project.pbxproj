@@ -11,6 +11,7 @@
 		00C467EC968D3571CA5991D6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25B7A977162C70A7E10930A3 /* SettingsView.swift */; };
 		0125415379CD843BE2F8C707 /* HomelandSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD1BD76FDB89B159D572483 /* HomelandSymbol.swift */; };
 		0628BAEB18B2139B3DAE692B /* HomelandSymbolMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8193221BCC615ED9487FEFB2 /* HomelandSymbolMark.swift */; };
+		0739ECEE076BA0146617512E /* WallpaperTextPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1475F0D35F6C84443776B86 /* WallpaperTextPlacement.swift */; };
 		0AEC480D592896743209AF84 /* HeroVisualMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52CA6B1DD181F178769AFB6 /* HeroVisualMetrics.swift */; };
 		0D21ECCB6D56F1ED4FD42113 /* ScaledWidgetPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59214C904C7E396C03E9B11B /* ScaledWidgetPreview.swift */; };
 		0F31E034E61551B2D58D8BF8 /* PreviewNavigationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D17803D08E739A1AB54FA6B /* PreviewNavigationModels.swift */; };
@@ -26,24 +27,34 @@
 		2A03013DD867AE3739AD125B /* WallpaperPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1348446D7AB004C8BCBF76CE /* WallpaperPlacement.swift */; };
 		2A6F1A12AF3354732FA0D1DB /* PreviewRenderState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B59003BDAD077294C3099B32 /* PreviewRenderState.swift */; };
 		2C6914E9D96DB45D6EC23F12 /* InfoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875DFE5B5FD65A09C5E6FA8B /* InfoMode.swift */; };
+		31AAB5F370C9ABAD40F3D962 /* WallpaperBackgroundImageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B83B908E68B72506245A6906 /* WallpaperBackgroundImageStore.swift */; };
+		33065EB3B55A661B2B55293C /* WallpaperTextPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1475F0D35F6C84443776B86 /* WallpaperTextPlacement.swift */; };
 		3402E5911CB74C3504CB6474 /* WidgetPreviewSizing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5A5218DFC489AD51F77BB4 /* WidgetPreviewSizing.swift */; };
 		35205D148FFF8E14A9032342 /* VisualStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E89CA64E7F26FBCD5173E901 /* VisualStyle.swift */; };
+		387FE244D8FC763B09DD1F25 /* MobileWallpaperEditorToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B1233538BBFDAA71D6FAEBA /* MobileWallpaperEditorToolbar.swift */; };
 		3BF22E406D8CD203E89B9B09 /* MaoEncouragementCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2AE0ABF235F352CDAF17DA /* MaoEncouragementCatalog.swift */; };
 		3F669D9E986AD4052EAC080A /* WidgetLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81350E83FCDC8FB255465E8A /* WidgetLayout.swift */; };
 		3FB9D3DE4BEAB5E22858933B /* WidgetPreviewSizing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5A5218DFC489AD51F77BB4 /* WidgetPreviewSizing.swift */; };
 		411E5DDE4BF0A21B14B5059E /* InfoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875DFE5B5FD65A09C5E6FA8B /* InfoMode.swift */; };
 		4566B3BCF9A531589765B23E /* HomelandWidgetTextureBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = E769E5BEBC98B177A193F11E /* HomelandWidgetTextureBackground.swift */; };
+		4575255071B44B28D2BBD8F1 /* MobileWallpaperMaterialPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD35A53A55DD4923E56696B5 /* MobileWallpaperMaterialPanel.swift */; };
+		4582872122BD52EF4139EA6F /* MobileWallpaperBottomDrawer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B88C45AEC36A093250B9EFF /* MobileWallpaperBottomDrawer.swift */; };
+		4898FC920F3ABC54F2B60573 /* MobileWallpaperToolStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4225B7BB10840E762A7A4766 /* MobileWallpaperToolStrip.swift */; };
 		4CD3C93FF05EC4BCE3626218 /* HomelandAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECC5EEA3A9AD50351A7FA43 /* HomelandAsset.swift */; };
 		4F183530571DD4BAEB0AB64E /* HeroVisualMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52CA6B1DD181F178769AFB6 /* HeroVisualMetrics.swift */; };
 		4FDF41F502C693BDC2E3DE3C /* FestivalCalendarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD497CA3FE9C434C1AFB764E /* FestivalCalendarTests.swift */; };
 		51206216DEF36679E6E4D028 /* PreviewScenes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D62D1122E7479456E55C941 /* PreviewScenes.swift */; };
+		55672F8D34F597718FB6CFFC /* MobileWallpaperExportPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F347E70505B12AB728D176 /* MobileWallpaperExportPanel.swift */; };
 		559937C6D26C97BB86C7764D /* HomelandAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECC5EEA3A9AD50351A7FA43 /* HomelandAsset.swift */; };
 		571343480B7131D094DB878E /* WidgetPreviewSizing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D5A5218DFC489AD51F77BB4 /* WidgetPreviewSizing.swift */; };
 		579F750649D034E23226106D /* HomelandWidgetTextureBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = E769E5BEBC98B177A193F11E /* HomelandWidgetTextureBackground.swift */; };
 		5A56BFA1E5AC91FD07F631BB /* HomelandWidgetWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A23C90159DB6399FF9634D42 /* HomelandWidgetWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5CAB8EBBD08EAE2231703740 /* WidgetLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81350E83FCDC8FB255465E8A /* WidgetLayout.swift */; };
+		5CDD5D295A27056B0AE819BF /* WallpaperTextPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1475F0D35F6C84443776B86 /* WallpaperTextPlacement.swift */; };
 		5D7B62A5858AE367ED9586CD /* InfoMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875DFE5B5FD65A09C5E6FA8B /* InfoMode.swift */; };
+		5E9DC3F68879DB3F4448EACC /* WallpaperBackgroundSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1979BAEC23B068395BB1E701 /* WallpaperBackgroundSource.swift */; };
 		60FE29A358CB5CFF4428EBDD /* ScaledWidgetPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59214C904C7E396C03E9B11B /* ScaledWidgetPreview.swift */; };
+		63E5CE3B9A6451006014A042 /* MobileWallpaperControlSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73D13D47BE66311A7553C366 /* MobileWallpaperControlSection.swift */; };
 		63E8170048CA13E0C8F4568D /* HomelandWidgetTextContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE05AF5494122E7320DFEA6B /* HomelandWidgetTextContent.swift */; };
 		663F1B799D53CFA0DE34EBF6 /* VisualStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E89CA64E7F26FBCD5173E901 /* VisualStyle.swift */; };
 		68D91E38FDC501528728262C /* HomelandWidgetConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 243A04095BA095133B04AAB8 /* HomelandWidgetConstants.swift */; };
@@ -52,6 +63,7 @@
 		6C17E7AFB16A7450721203F6 /* WallpaperControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DA48A44EA64E9C93A3AD34A /* WallpaperControls.swift */; };
 		6C7AD82D30A704C5F7FC81DE /* QuoteOverlayMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9109BA37B4EA42E5E79645AC /* QuoteOverlayMetrics.swift */; };
 		6EF5C7266311B330A1E9ACE0 /* HomelandSymbol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD1BD76FDB89B159D572483 /* HomelandSymbol.swift */; };
+		6FD19E4501D36DDA7C7FB38E /* WallpaperBackgroundSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1979BAEC23B068395BB1E701 /* WallpaperBackgroundSource.swift */; };
 		72BCBE08583CB508E4FAE024 /* WallpaperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 290DD31AA98AABFD7526AC91 /* WallpaperTests.swift */; };
 		730E7D40751D9F3118231F06 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EBE263306B4CF5E8FCB39E9 /* Assets.xcassets */; };
 		747DA62C13C8AEEC78E690DC /* MaoEncouragementCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2AE0ABF235F352CDAF17DA /* MaoEncouragementCatalog.swift */; };
@@ -68,6 +80,7 @@
 		95AFCE72D08C65A11085E5CD /* MaoQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7252D3E570FA674C8C0347EE /* MaoQuote.swift */; };
 		95FCABDB2EB84EF5EE7FF111 /* WallpaperDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BD0CA96D2B2752968E81DAA /* WallpaperDevice.swift */; };
 		970083CEB2C6A66EC8BCBF97 /* HomelandTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2367C8DA9338552E7D50431 /* HomelandTimelineProvider.swift */; };
+		979B3DAC5B243077744993F1 /* MacWallpaperEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857BD730A851A05BF7A830BA /* MacWallpaperEditorView.swift */; };
 		A1514C440925E2ABF020A3D9 /* WallpaperRenderConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 518F7AC828241C099A440D14 /* WallpaperRenderConfig.swift */; };
 		A23502A8F4F4A7E42FE7FEED /* HomelandWallpaperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CD82C298482111CA351EF8B /* HomelandWallpaperView.swift */; };
 		A43E5C2AA005C88691F0502E /* WallpaperExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20994EE450EDD300C3A0949 /* WallpaperExportService.swift */; };
@@ -77,6 +90,7 @@
 		AF30430DAF55B38CDE929CFA /* HomelandWidgetTextureBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = E769E5BEBC98B177A193F11E /* HomelandWidgetTextureBackground.swift */; };
 		AF3EC08ACB718FB2D8CDDF58 /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6934578D1CBF4BCBC9132592 /* GalleryView.swift */; };
 		B057B95911AFAA84A48233C8 /* HomelandAsset.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECC5EEA3A9AD50351A7FA43 /* HomelandAsset.swift */; };
+		B1CBF42FFA91D641D1459E15 /* WallpaperBackgroundSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1979BAEC23B068395BB1E701 /* WallpaperBackgroundSource.swift */; };
 		B3D5894263F0AE187D7284A1 /* HomelandWidgetSurfaceChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C41050DF17AE4624E830CBE /* HomelandWidgetSurfaceChrome.swift */; };
 		B6B7DF99ADE9CF3C84295954 /* MaoQuoteCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EECB988217B5BC859E95B3B5 /* MaoQuoteCatalogTests.swift */; };
 		B8823016B861DE4F8DC21569 /* HelpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BC29098C08C598149B5CC1D /* HelpView.swift */; };
@@ -84,12 +98,17 @@
 		BAEAE926D984A5B5959F2EB7 /* HomelandWallpaperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CD82C298482111CA351EF8B /* HomelandWallpaperView.swift */; };
 		BBA7A06065E6721176D1817D /* WidgetChromeMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2A1E74F9B4EB8AB9B50E92 /* WidgetChromeMetrics.swift */; };
 		BC930EB995C59C02A594BF5B /* PreviewNavigationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D17803D08E739A1AB54FA6B /* PreviewNavigationModels.swift */; };
+		C0CE74526AD0213F41FF44FE /* TouchFriendlySliderRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1EFE83809D13076F5B10AEE /* TouchFriendlySliderRow.swift */; };
 		C24E6FB6751D261304E4C9F4 /* QuoteOverlayMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9109BA37B4EA42E5E79645AC /* QuoteOverlayMetrics.swift */; };
+		C52FA2928C350E0127AD4D10 /* WallpaperEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD51F78E47D718FC2A2D2767 /* WallpaperEditorView.swift */; };
 		C6A18BE3E961D612D1718363 /* MaoQuote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7252D3E570FA674C8C0347EE /* MaoQuote.swift */; };
 		C7051EC531275D59682A4FB3 /* HomelandWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CDE665BDFC45454BBA33A94 /* HomelandWidgetBundle.swift */; };
 		C8B72405C15DB1492FC8DDA0 /* WallpaperRenderConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 518F7AC828241C099A440D14 /* WallpaperRenderConfig.swift */; };
+		CA12ADC2886EF63674AA5702 /* MobileWallpaperAdjustmentPanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAFB162B98D4B04E19672E45 /* MobileWallpaperAdjustmentPanels.swift */; };
 		D1D49F26AEA13E8EB2560DB2 /* FestivalCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8697362CE5864A57607670E /* FestivalCalendar.swift */; };
 		D2032D7814DA9D26DF16E0AA /* WidgetChromeMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2A1E74F9B4EB8AB9B50E92 /* WidgetChromeMetrics.swift */; };
+		D3A6E76898E2B54B4B167E29 /* ExportStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB45F7B1D94B3AA76B0A9451 /* ExportStatusView.swift */; };
+		D41BEAFBD84863EEAF410F61 /* MobileWallpaperEditorModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35504734BFFB7F68B3BD5383 /* MobileWallpaperEditorModels.swift */; };
 		D561143D10897BA72EF1AA73 /* HomelandWidgetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D5DD328C3F02025C59F6DC /* HomelandWidgetCard.swift */; };
 		DD750312207ECCC928A60917 /* HomelandWidgetTextContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE05AF5494122E7320DFEA6B /* HomelandWidgetTextContent.swift */; };
 		DF63EC8E9726516071472870 /* FestivalCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8697362CE5864A57607670E /* FestivalCalendar.swift */; };
@@ -99,8 +118,10 @@
 		E60EF3AFC1010D041D9CFE58 /* PreviewNavigationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D17803D08E739A1AB54FA6B /* PreviewNavigationModels.swift */; };
 		E97E73FFE339D60988F24A12 /* ScaledWidgetPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59214C904C7E396C03E9B11B /* ScaledWidgetPreview.swift */; };
 		EAE9823DEA50255C71016575 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5A792ED4BBE54DA4E49146 /* PreviewView.swift */; };
+		EBE92A180BCBBC9B3530C885 /* MobileWallpaperBackgroundPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FD346FFDC3CCB8BA7BE40C6 /* MobileWallpaperBackgroundPanel.swift */; };
 		ED0520FAA3D2579EF81926B7 /* WallpaperPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1348446D7AB004C8BCBF76CE /* WallpaperPlacement.swift */; };
 		F0B04820BD02FCC58754EBE4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EBE263306B4CF5E8FCB39E9 /* Assets.xcassets */; };
+		F28596537201851C72A08E36 /* WallpaperPanelComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE03A9FD8ECC77D09A367182 /* WallpaperPanelComponents.swift */; };
 		F29AD00AC27C524F0399E8C6 /* HomelandWidgetIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8186CD756C75F1731B13382 /* HomelandWidgetIntent.swift */; };
 		F330D0BB10476E084F1AF93A /* WallpaperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5534F87BEA1039BA9B39B57B /* WallpaperView.swift */; };
 		F6327070C9805C9F792E08E9 /* HomelandWallpaperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CD82C298482111CA351EF8B /* HomelandWallpaperView.swift */; };
@@ -134,13 +155,19 @@
 
 /* Begin PBXFileReference section */
 		1348446D7AB004C8BCBF76CE /* WallpaperPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperPlacement.swift; sourceTree = "<group>"; };
+		1979BAEC23B068395BB1E701 /* WallpaperBackgroundSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperBackgroundSource.swift; sourceTree = "<group>"; };
 		1CDE665BDFC45454BBA33A94 /* HomelandWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetBundle.swift; sourceTree = "<group>"; };
+		21F347E70505B12AB728D176 /* MobileWallpaperExportPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileWallpaperExportPanel.swift; sourceTree = "<group>"; };
 		243A04095BA095133B04AAB8 /* HomelandWidgetConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetConstants.swift; sourceTree = "<group>"; };
 		25B7A977162C70A7E10930A3 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		287D543560BCE731A30BA795 /* HeroVisualMetricsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroVisualMetricsTests.swift; sourceTree = "<group>"; };
 		290DD31AA98AABFD7526AC91 /* WallpaperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperTests.swift; sourceTree = "<group>"; };
+		2B1233538BBFDAA71D6FAEBA /* MobileWallpaperEditorToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileWallpaperEditorToolbar.swift; sourceTree = "<group>"; };
 		2C5A792ED4BBE54DA4E49146 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
 		2CD82C298482111CA351EF8B /* HomelandWallpaperView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWallpaperView.swift; sourceTree = "<group>"; };
+		2FD346FFDC3CCB8BA7BE40C6 /* MobileWallpaperBackgroundPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileWallpaperBackgroundPanel.swift; sourceTree = "<group>"; };
+		35504734BFFB7F68B3BD5383 /* MobileWallpaperEditorModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileWallpaperEditorModels.swift; sourceTree = "<group>"; };
+		4225B7BB10840E762A7A4766 /* MobileWallpaperToolStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileWallpaperToolStrip.swift; sourceTree = "<group>"; };
 		4C41050DF17AE4624E830CBE /* HomelandWidgetSurfaceChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetSurfaceChrome.swift; sourceTree = "<group>"; };
 		4CD13AB8CF850510A8FDD750 /* HomelandCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandCommands.swift; sourceTree = "<group>"; };
 		4DA48A44EA64E9C93A3AD34A /* WallpaperControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperControls.swift; sourceTree = "<group>"; };
@@ -154,12 +181,15 @@
 		5E2AE0ABF235F352CDAF17DA /* MaoEncouragementCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaoEncouragementCatalog.swift; sourceTree = "<group>"; };
 		6934578D1CBF4BCBC9132592 /* GalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
 		6B2A1E74F9B4EB8AB9B50E92 /* WidgetChromeMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetChromeMetrics.swift; sourceTree = "<group>"; };
+		6B88C45AEC36A093250B9EFF /* MobileWallpaperBottomDrawer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileWallpaperBottomDrawer.swift; sourceTree = "<group>"; };
 		6BD0CA96D2B2752968E81DAA /* WallpaperDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperDevice.swift; sourceTree = "<group>"; };
 		7252D3E570FA674C8C0347EE /* MaoQuote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaoQuote.swift; sourceTree = "<group>"; };
+		73D13D47BE66311A7553C366 /* MobileWallpaperControlSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileWallpaperControlSection.swift; sourceTree = "<group>"; };
 		7F3491E8D045D6D3F79905D0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7FD1BD76FDB89B159D572483 /* HomelandSymbol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandSymbol.swift; sourceTree = "<group>"; };
 		81350E83FCDC8FB255465E8A /* WidgetLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetLayout.swift; sourceTree = "<group>"; };
 		8193221BCC615ED9487FEFB2 /* HomelandSymbolMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandSymbolMark.swift; sourceTree = "<group>"; };
+		857BD730A851A05BF7A830BA /* MacWallpaperEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacWallpaperEditorView.swift; sourceTree = "<group>"; };
 		875DFE5B5FD65A09C5E6FA8B /* InfoMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoMode.swift; sourceTree = "<group>"; };
 		8D17803D08E739A1AB54FA6B /* PreviewNavigationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewNavigationModels.swift; sourceTree = "<group>"; };
 		8E85A10FDDEE0D2977F64614 /* HomelandWidget.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = HomelandWidget.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -174,7 +204,13 @@
 		A3D5DD328C3F02025C59F6DC /* HomelandWidgetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetCard.swift; sourceTree = "<group>"; };
 		A52CA6B1DD181F178769AFB6 /* HeroVisualMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroVisualMetrics.swift; sourceTree = "<group>"; };
 		A8697362CE5864A57607670E /* FestivalCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalCalendar.swift; sourceTree = "<group>"; };
+		AAFB162B98D4B04E19672E45 /* MobileWallpaperAdjustmentPanels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileWallpaperAdjustmentPanels.swift; sourceTree = "<group>"; };
+		AD35A53A55DD4923E56696B5 /* MobileWallpaperMaterialPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileWallpaperMaterialPanel.swift; sourceTree = "<group>"; };
+		AD51F78E47D718FC2A2D2767 /* WallpaperEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperEditorView.swift; sourceTree = "<group>"; };
+		B1EFE83809D13076F5B10AEE /* TouchFriendlySliderRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchFriendlySliderRow.swift; sourceTree = "<group>"; };
 		B59003BDAD077294C3099B32 /* PreviewRenderState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewRenderState.swift; sourceTree = "<group>"; };
+		B83B908E68B72506245A6906 /* WallpaperBackgroundImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperBackgroundImageStore.swift; sourceTree = "<group>"; };
+		C1475F0D35F6C84443776B86 /* WallpaperTextPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperTextPlacement.swift; sourceTree = "<group>"; };
 		CD497CA3FE9C434C1AFB764E /* FestivalCalendarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FestivalCalendarTests.swift; sourceTree = "<group>"; };
 		CF40B06A2E0A999AEAD7EB0D /* MaoEncouragementCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaoEncouragementCatalogTests.swift; sourceTree = "<group>"; };
 		D8186CD756C75F1731B13382 /* HomelandWidgetIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetIntent.swift; sourceTree = "<group>"; };
@@ -188,6 +224,8 @@
 		EECC5EEA3A9AD50351A7FA43 /* HomelandAsset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandAsset.swift; sourceTree = "<group>"; };
 		F04C92798AF7D704B3C2B564 /* ModelDefaultsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelDefaultsTests.swift; sourceTree = "<group>"; };
 		F2367C8DA9338552E7D50431 /* HomelandTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandTimelineProvider.swift; sourceTree = "<group>"; };
+		FB45F7B1D94B3AA76B0A9451 /* ExportStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportStatusView.swift; sourceTree = "<group>"; };
+		FE03A9FD8ECC77D09A367182 /* WallpaperPanelComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperPanelComponents.swift; sourceTree = "<group>"; };
 		FE05AF5494122E7320DFEA6B /* HomelandWidgetTextContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomelandWidgetTextContent.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -250,9 +288,24 @@
 		36AA7A2DFCC7B78F95C6BEE2 /* Wallpaper */ = {
 			isa = PBXGroup;
 			children = (
+				FB45F7B1D94B3AA76B0A9451 /* ExportStatusView.swift */,
+				857BD730A851A05BF7A830BA /* MacWallpaperEditorView.swift */,
+				AAFB162B98D4B04E19672E45 /* MobileWallpaperAdjustmentPanels.swift */,
+				2FD346FFDC3CCB8BA7BE40C6 /* MobileWallpaperBackgroundPanel.swift */,
+				6B88C45AEC36A093250B9EFF /* MobileWallpaperBottomDrawer.swift */,
+				73D13D47BE66311A7553C366 /* MobileWallpaperControlSection.swift */,
+				35504734BFFB7F68B3BD5383 /* MobileWallpaperEditorModels.swift */,
+				2B1233538BBFDAA71D6FAEBA /* MobileWallpaperEditorToolbar.swift */,
+				21F347E70505B12AB728D176 /* MobileWallpaperExportPanel.swift */,
+				AD35A53A55DD4923E56696B5 /* MobileWallpaperMaterialPanel.swift */,
+				4225B7BB10840E762A7A4766 /* MobileWallpaperToolStrip.swift */,
+				B1EFE83809D13076F5B10AEE /* TouchFriendlySliderRow.swift */,
+				B83B908E68B72506245A6906 /* WallpaperBackgroundImageStore.swift */,
 				4DA48A44EA64E9C93A3AD34A /* WallpaperControls.swift */,
 				6BD0CA96D2B2752968E81DAA /* WallpaperDevice.swift */,
+				AD51F78E47D718FC2A2D2767 /* WallpaperEditorView.swift */,
 				E20994EE450EDD300C3A0949 /* WallpaperExportService.swift */,
+				FE03A9FD8ECC77D09A367182 /* WallpaperPanelComponents.swift */,
 				A233C8EACC19C301B9D8ADF0 /* WallpaperPreview.swift */,
 				5534F87BEA1039BA9B39B57B /* WallpaperView.swift */,
 			);
@@ -310,8 +363,10 @@
 				8D17803D08E739A1AB54FA6B /* PreviewNavigationModels.swift */,
 				B59003BDAD077294C3099B32 /* PreviewRenderState.swift */,
 				E89CA64E7F26FBCD5173E901 /* VisualStyle.swift */,
+				1979BAEC23B068395BB1E701 /* WallpaperBackgroundSource.swift */,
 				1348446D7AB004C8BCBF76CE /* WallpaperPlacement.swift */,
 				518F7AC828241C099A440D14 /* WallpaperRenderConfig.swift */,
+				C1475F0D35F6C84443776B86 /* WallpaperTextPlacement.swift */,
 				81350E83FCDC8FB255465E8A /* WidgetLayout.swift */,
 			);
 			path = Models;
@@ -541,9 +596,11 @@
 				6C7AD82D30A704C5F7FC81DE /* QuoteOverlayMetrics.swift in Sources */,
 				E97E73FFE339D60988F24A12 /* ScaledWidgetPreview.swift in Sources */,
 				35205D148FFF8E14A9032342 /* VisualStyle.swift in Sources */,
+				B1CBF42FFA91D641D1459E15 /* WallpaperBackgroundSource.swift in Sources */,
 				2A03013DD867AE3739AD125B /* WallpaperPlacement.swift in Sources */,
 				C8B72405C15DB1492FC8DDA0 /* WallpaperRenderConfig.swift in Sources */,
 				72BCBE08583CB508E4FAE024 /* WallpaperTests.swift in Sources */,
+				5CDD5D295A27056B0AE819BF /* WallpaperTextPlacement.swift in Sources */,
 				2421A242B9D0F7406B06D026 /* WidgetChromeMetrics.swift in Sources */,
 				5CAB8EBBD08EAE2231703740 /* WidgetLayout.swift in Sources */,
 				3402E5911CB74C3504CB6474 /* WidgetPreviewSizing.swift in Sources */,
@@ -576,8 +633,10 @@
 				9178CBD89BADC6FB76D0E981 /* QuoteOverlayMetrics.swift in Sources */,
 				60FE29A358CB5CFF4428EBDD /* ScaledWidgetPreview.swift in Sources */,
 				8B2103229412F15CDA185904 /* VisualStyle.swift in Sources */,
+				6FD19E4501D36DDA7C7FB38E /* WallpaperBackgroundSource.swift in Sources */,
 				22B6D85A9D655D2F28561561 /* WallpaperPlacement.swift in Sources */,
 				85DB25412D53D599E941687D /* WallpaperRenderConfig.swift in Sources */,
+				33065EB3B55A661B2B55293C /* WallpaperTextPlacement.swift in Sources */,
 				D2032D7814DA9D26DF16E0AA /* WidgetChromeMetrics.swift in Sources */,
 				3F669D9E986AD4052EAC080A /* WidgetLayout.swift in Sources */,
 				571343480B7131D094DB878E /* WidgetPreviewSizing.swift in Sources */,
@@ -588,6 +647,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D3A6E76898E2B54B4B167E29 /* ExportStatusView.swift in Sources */,
 				9022C2D79CC28200E7643D2C /* FestivalCalendar.swift in Sources */,
 				AF3EC08ACB718FB2D8CDDF58 /* GalleryView.swift in Sources */,
 				B8823016B861DE4F8DC21569 /* HelpView.swift in Sources */,
@@ -604,8 +664,18 @@
 				DD750312207ECCC928A60917 /* HomelandWidgetTextContent.swift in Sources */,
 				AF30430DAF55B38CDE929CFA /* HomelandWidgetTextureBackground.swift in Sources */,
 				5D7B62A5858AE367ED9586CD /* InfoMode.swift in Sources */,
+				979B3DAC5B243077744993F1 /* MacWallpaperEditorView.swift in Sources */,
 				747DA62C13C8AEEC78E690DC /* MaoEncouragementCatalog.swift in Sources */,
 				287CF6662BD1152AF8F29A87 /* MaoQuote.swift in Sources */,
+				CA12ADC2886EF63674AA5702 /* MobileWallpaperAdjustmentPanels.swift in Sources */,
+				EBE92A180BCBBC9B3530C885 /* MobileWallpaperBackgroundPanel.swift in Sources */,
+				4582872122BD52EF4139EA6F /* MobileWallpaperBottomDrawer.swift in Sources */,
+				63E5CE3B9A6451006014A042 /* MobileWallpaperControlSection.swift in Sources */,
+				D41BEAFBD84863EEAF410F61 /* MobileWallpaperEditorModels.swift in Sources */,
+				387FE244D8FC763B09DD1F25 /* MobileWallpaperEditorToolbar.swift in Sources */,
+				55672F8D34F597718FB6CFFC /* MobileWallpaperExportPanel.swift in Sources */,
+				4575255071B44B28D2BBD8F1 /* MobileWallpaperMaterialPanel.swift in Sources */,
+				4898FC920F3ABC54F2B60573 /* MobileWallpaperToolStrip.swift in Sources */,
 				BC930EB995C59C02A594BF5B /* PreviewNavigationModels.swift in Sources */,
 				2A6F1A12AF3354732FA0D1DB /* PreviewRenderState.swift in Sources */,
 				51206216DEF36679E6E4D028 /* PreviewScenes.swift in Sources */,
@@ -614,13 +684,19 @@
 				AB930B3507385EB41D705E57 /* RootView.swift in Sources */,
 				0D21ECCB6D56F1ED4FD42113 /* ScaledWidgetPreview.swift in Sources */,
 				00C467EC968D3571CA5991D6 /* SettingsView.swift in Sources */,
+				C0CE74526AD0213F41FF44FE /* TouchFriendlySliderRow.swift in Sources */,
 				663F1B799D53CFA0DE34EBF6 /* VisualStyle.swift in Sources */,
+				31AAB5F370C9ABAD40F3D962 /* WallpaperBackgroundImageStore.swift in Sources */,
+				5E9DC3F68879DB3F4448EACC /* WallpaperBackgroundSource.swift in Sources */,
 				6C17E7AFB16A7450721203F6 /* WallpaperControls.swift in Sources */,
 				95FCABDB2EB84EF5EE7FF111 /* WallpaperDevice.swift in Sources */,
+				C52FA2928C350E0127AD4D10 /* WallpaperEditorView.swift in Sources */,
 				A43E5C2AA005C88691F0502E /* WallpaperExportService.swift in Sources */,
+				F28596537201851C72A08E36 /* WallpaperPanelComponents.swift in Sources */,
 				ED0520FAA3D2579EF81926B7 /* WallpaperPlacement.swift in Sources */,
 				86F74080406CBA6E2850A7C0 /* WallpaperPreview.swift in Sources */,
 				A1514C440925E2ABF020A3D9 /* WallpaperRenderConfig.swift in Sources */,
+				0739ECEE076BA0146617512E /* WallpaperTextPlacement.swift in Sources */,
 				F330D0BB10476E084F1AF93A /* WallpaperView.swift in Sources */,
 				BBA7A06065E6721176D1817D /* WidgetChromeMetrics.swift in Sources */,
 				881FA7127D644834F9F18C3D /* WidgetLayout.swift in Sources */,
@@ -701,7 +777,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				DEVELOPMENT_TEAM = RD844FU9Q2;
@@ -717,7 +793,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -809,7 +885,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_LANGUAGE = "zh-Hans";
 				DEVELOPMENT_TEAM = RD844FU9Q2;
@@ -831,7 +907,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

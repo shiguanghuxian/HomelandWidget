@@ -50,34 +50,49 @@ enum WallpaperAnchor: String, CaseIterable, Identifiable, Hashable, Sendable {
             CGPoint(x: 0.82, y: 0.76)
         }
     }
+
+    static func nearest(to placement: WallpaperPlacement, tolerance: CGFloat = 0.035) -> WallpaperAnchor? {
+        allCases.min { first, second in
+            first.normalizedPoint.distance(to: CGPoint(x: placement.centerX, y: placement.centerY))
+                < second.normalizedPoint.distance(to: CGPoint(x: placement.centerX, y: placement.centerY))
+        }.flatMap { anchor in
+            anchor.normalizedPoint.distance(to: CGPoint(x: placement.centerX, y: placement.centerY)) <= tolerance ? anchor : nil
+        }
+    }
 }
 
 struct WallpaperPlacement: Hashable, Sendable {
-    var anchor: WallpaperAnchor
-    var horizontalAdjustment: CGFloat
-    var verticalAdjustment: CGFloat
+    var centerX: CGFloat
+    var centerY: CGFloat
     var subjectScale: CGFloat
 
     init(
-        anchor: WallpaperAnchor = .center,
-        horizontalAdjustment: CGFloat = 0,
-        verticalAdjustment: CGFloat = 0,
+        centerX: CGFloat = 0.5,
+        centerY: CGFloat = 0.5,
         subjectScale: CGFloat = 0.96
     ) {
-        self.anchor = anchor
-        self.horizontalAdjustment = Self.clampedAdjustment(horizontalAdjustment)
-        self.verticalAdjustment = Self.clampedAdjustment(verticalAdjustment)
+        self.centerX = Self.clampedNormalizedCenter(centerX)
+        self.centerY = Self.clampedNormalizedCenter(centerY)
         self.subjectScale = Self.clampedSubjectScale(subjectScale)
     }
 
     static let `default` = WallpaperPlacement()
 
-    static func clampedAdjustment(_ value: CGFloat) -> CGFloat {
-        min(1, max(-1, value))
+    static func clampedNormalizedCenter(_ value: CGFloat) -> CGFloat {
+        min(1, max(0, value))
     }
 
     static func clampedSubjectScale(_ value: CGFloat) -> CGFloat {
         min(1, max(0.10, value))
+    }
+
+    static func preset(anchor: WallpaperAnchor, subjectScale: CGFloat) -> WallpaperPlacement {
+        let point = anchor.normalizedPoint
+        return WallpaperPlacement(
+            centerX: point.x,
+            centerY: point.y,
+            subjectScale: subjectScale
+        )
     }
 }
 
@@ -111,4 +126,10 @@ enum WallpaperOutputOrientation: Sendable {
     case portrait
     case landscape
     case automatic
+}
+
+extension CGPoint {
+    func distance(to other: CGPoint) -> CGFloat {
+        hypot(x - other.x, y - other.y)
+    }
 }

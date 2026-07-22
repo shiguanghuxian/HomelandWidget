@@ -4,14 +4,16 @@ struct GalleryView: View {
     @Binding var selectedSymbol: HomelandSymbol
     @Binding var selectedStyle: VisualStyle
     @Binding var wallpaperPlacement: WallpaperPlacement
+    @Binding var wallpaperTextPlacement: WallpaperTextPlacement
+    @Binding var wallpaperTextScale: CGFloat
+    @Binding var wallpaperBackgroundSource: WallpaperBackgroundSource
     @Binding var wallpaperBackgroundBlurRadius: CGFloat
     @Binding var wallpaperShowsSymbolBackdrop: Bool
     @Binding var showsMaoQuote: Bool
     @State private var productMode: GalleryProductMode = .widget
     @State private var previewFamily: WidgetChromeFamily = .medium
     @State private var selectedFilter: GallerySymbolFilter = .all
-    @State private var exportState: WallpaperExportState = .idle
-    @State private var exportedURL: URL?
+    @State private var wallpaperEditorSession: WallpaperEditorSession?
 
     private let wallpaperColumns = [
         GridItem(.adaptive(minimum: 300, maximum: 420), spacing: 16)
@@ -37,22 +39,48 @@ struct GalleryView: View {
         HomelandAssetCatalog.allAssets.filter(selectedFilter.matches)
     }
 
-    private var renderState: PreviewRenderState {
-        PreviewRenderState(
-            symbol: selectedSymbol,
-            style: selectedStyle,
-            showsMaoQuote: showsMaoQuote,
-            wallpaperPlacement: wallpaperPlacement,
-            wallpaperBackgroundBlurRadius: wallpaperBackgroundBlurRadius,
-            wallpaperShowsSymbolBackdrop: wallpaperShowsSymbolBackdrop
-        )
-    }
-
-    private var wallpaperConfig: WallpaperRenderConfig {
-        renderState.wallpaperConfig(outputSize: WallpaperDevice.currentOutputSize, date: .now)
-    }
-
     var body: some View {
+#if os(iOS)
+        galleryContent
+            .navigationTitle("素材库")
+            .fullScreenCover(item: $wallpaperEditorSession) { _ in
+                WallpaperEditorView(
+                    selectedSymbol: $selectedSymbol,
+                    selectedStyle: $selectedStyle,
+                    placement: $wallpaperPlacement,
+                    textPlacement: $wallpaperTextPlacement,
+                    textScale: $wallpaperTextScale,
+                    backgroundSource: $wallpaperBackgroundSource,
+                    backgroundBlurRadius: $wallpaperBackgroundBlurRadius,
+                    showsSymbolBackdrop: $wallpaperShowsSymbolBackdrop,
+                    showsText: $showsMaoQuote
+                )
+            }
+#else
+        Group {
+            if wallpaperEditorSession != nil {
+                MacWallpaperEditorView(
+                    selectedSymbol: $selectedSymbol,
+                    selectedStyle: $selectedStyle,
+                    placement: $wallpaperPlacement,
+                    textPlacement: $wallpaperTextPlacement,
+                    textScale: $wallpaperTextScale,
+                    backgroundSource: $wallpaperBackgroundSource,
+                    backgroundBlurRadius: $wallpaperBackgroundBlurRadius,
+                    showsSymbolBackdrop: $wallpaperShowsSymbolBackdrop,
+                    showsText: $showsMaoQuote
+                ) {
+                    wallpaperEditorSession = nil
+                }
+            } else {
+                galleryContent
+                    .navigationTitle("素材库")
+            }
+        }
+#endif
+    }
+
+    private var galleryContent: some View {
         VStack(alignment: .leading, spacing: 0) {
             headerControls
 
@@ -63,10 +91,12 @@ struct GalleryView: View {
                 wallpaperGallery
             }
         }
-        .navigationTitle("素材库")
     }
 
     private var headerControls: some View {
+#if os(iOS)
+        iosHeaderControls
+#else
         VStack(alignment: .leading, spacing: 10) {
             Picker("用途", selection: $productMode) {
                 ForEach(GalleryProductMode.allCases) { mode in
@@ -94,7 +124,34 @@ struct GalleryView: View {
             }
         }
         .padding([.horizontal, .top])
+#endif
     }
+
+#if os(iOS)
+    private var iosHeaderControls: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Picker("用途", selection: $productMode) {
+                ForEach(GalleryProductMode.allCases) { mode in
+                    Text(mode.title).tag(mode)
+                }
+            }
+            .pickerStyle(.segmented)
+
+            GalleryFilterChipStrip(selection: $selectedFilter)
+
+            if productMode == .widget {
+                WidgetFamilyChipStrip(selection: $previewFamily)
+            } else {
+                Label(WallpaperDevice.outputSizeDescription, systemImage: WallpaperDevice.outputSymbolName)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+    }
+#endif
 
     private var filterPicker: some View {
         Picker("类型", selection: $selectedFilter) {
@@ -139,7 +196,11 @@ struct GalleryView: View {
                     Button {
                         selectWidgetAsset(asset)
                     } label: {
-                        GalleryAssetTile(asset: asset, previewFamily: previewFamily)
+                        GalleryAssetTile(
+                            asset: asset,
+                            previewFamily: previewFamily,
+                            isSelected: asset.symbol == selectedSymbol && asset.style == selectedStyle
+                        )
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(asset.accessibilityLabel)
@@ -154,7 +215,11 @@ struct GalleryView: View {
                     Button {
                         selectWidgetAsset(asset)
                     } label: {
-                        GalleryAssetTile(asset: asset, previewFamily: previewFamily)
+                        GalleryAssetTile(
+                            asset: asset,
+                            previewFamily: previewFamily,
+                            isSelected: asset.symbol == selectedSymbol && asset.style == selectedStyle
+                        )
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(asset.accessibilityLabel)
@@ -170,92 +235,53 @@ struct GalleryView: View {
 #if os(iOS)
         ScrollView {
             VStack(alignment: .center, spacing: 18) {
-                wallpaperControls
-                    .frame(maxWidth: .infinity)
                 wallpaperAssetGrid
             }
             .padding()
         }
 #else
-        HStack(alignment: .top, spacing: 16) {
-            ScrollView {
-                wallpaperAssetGrid
-                    .padding()
-            }
-
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    wallpaperPreview
-                    wallpaperControls
-                }
-                .padding([.top, .trailing, .bottom])
-            }
-            .frame(maxWidth: 470)
+        ScrollView {
+            wallpaperAssetGrid
+                .padding()
         }
 #endif
-    }
-
-    private var wallpaperPreview: some View {
-        WallpaperPreview(config: wallpaperConfig)
-#if os(iOS)
-            .frame(maxWidth: 430)
-#else
-            .frame(maxWidth: 460)
-#endif
-    }
-
-    private var wallpaperControls: some View {
-        WallpaperControlPanel(
-            selectedSymbol: $selectedSymbol,
-            selectedStyle: $selectedStyle,
-            placement: $wallpaperPlacement,
-            backgroundBlurRadius: $wallpaperBackgroundBlurRadius,
-            showsSymbolBackdrop: $wallpaperShowsSymbolBackdrop,
-            showsText: $showsMaoQuote,
-            outputSizeDescription: WallpaperDevice.outputSizeDescription,
-            exportState: exportState,
-            exportedURL: exportedURL,
-            exportAction: exportWallpaper,
-            setDesktopWallpaperAction: setDesktopWallpaper
-        )
     }
 
     private var wallpaperAssetGrid: some View {
-        LazyVGrid(columns: wallpaperColumns, spacing: 16) {
-            ForEach(filteredAssets) { asset in
-                Button {
-                    selectedSymbol = asset.symbol
-                    selectedStyle = asset.style
-                } label: {
-                    GalleryWallpaperAssetTile(
-                        asset: HomelandAssetCatalog.asset(
-                            symbol: asset.symbol,
-                            style: asset.style
-                        ),
-                        placement: wallpaperPlacement,
-                        backgroundBlurRadius: wallpaperBackgroundBlurRadius,
-                        showsSymbolBackdrop: wallpaperShowsSymbolBackdrop,
-                        showsText: showsMaoQuote
-                    )
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("\(asset.accessibilityLabel)，壁纸")
-            }
+#if os(iOS)
+        LazyVStack(spacing: 16) {
+            wallpaperAssetButtons
         }
+#else
+        LazyVGrid(columns: wallpaperColumns, spacing: 16) {
+            wallpaperAssetButtons
+        }
+#endif
     }
 
-    private func exportWallpaper() {
-        guard !exportState.isWorking else { return }
-        exportState = .working
-
-        Task {
-            do {
-                let result = try await WallpaperExportService.renderSaveAndPrepareShare(config: wallpaperConfig)
-                exportedURL = result.fileURL
-                exportState = .success(WallpaperDevice.successMessage)
-            } catch {
-                exportState = .failure(error.localizedDescription)
+    @ViewBuilder
+    private var wallpaperAssetButtons: some View {
+        ForEach(filteredAssets) { asset in
+            Button {
+                openWallpaperEditor(asset)
+            } label: {
+                GalleryWallpaperAssetTile(
+                    asset: HomelandAssetCatalog.asset(
+                        symbol: asset.symbol,
+                        style: asset.style
+                    ),
+                    placement: wallpaperPlacement,
+                    textPlacement: wallpaperTextPlacement,
+                    textScale: wallpaperTextScale,
+                    backgroundSource: wallpaperBackgroundSource,
+                    backgroundBlurRadius: wallpaperBackgroundBlurRadius,
+                    showsSymbolBackdrop: wallpaperShowsSymbolBackdrop,
+                    showsText: showsMaoQuote,
+                    isSelected: asset.symbol == selectedSymbol && asset.style == selectedStyle
+                )
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(asset.accessibilityLabel)，壁纸")
         }
     }
 
@@ -265,27 +291,17 @@ struct GalleryView: View {
         WidgetRefreshService.reloadGlanceTimelines()
     }
 
-    private func setDesktopWallpaper() {
-#if os(macOS)
-        guard !exportState.isWorking else { return }
-        exportState = .working
-
-        Task {
-            do {
-                let result = try await WallpaperExportService.renderAndSetDesktopWallpaper(config: wallpaperConfig)
-                exportedURL = result.fileURL
-                exportState = .success("已设为当前桌面壁纸。")
-            } catch {
-                exportState = .failure(error.localizedDescription)
-            }
-        }
-#endif
+    private func openWallpaperEditor(_ asset: HomelandAsset) {
+        selectedSymbol = asset.symbol
+        selectedStyle = asset.style
+        wallpaperEditorSession = WallpaperEditorSession(symbol: asset.symbol, style: asset.style)
     }
 }
 
 private struct GalleryAssetTile: View {
     let asset: HomelandAsset
     let previewFamily: WidgetChromeFamily
+    var isSelected = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -306,6 +322,11 @@ private struct GalleryAssetTile: View {
         }
         .padding(10)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .strokeBorder(isSelected ? Color.accentColor : Color.clear, lineWidth: 2)
+        }
+        .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
     }
 
     private var tileCaption: some View {
@@ -328,9 +349,13 @@ private struct GalleryAssetTile: View {
 private struct GalleryWallpaperAssetTile: View {
     let asset: HomelandAsset
     let placement: WallpaperPlacement
+    let textPlacement: WallpaperTextPlacement
+    let textScale: CGFloat
+    let backgroundSource: WallpaperBackgroundSource
     let backgroundBlurRadius: CGFloat
     let showsSymbolBackdrop: Bool
     let showsText: Bool
+    var isSelected = false
 
     private var outputSize: CGSize {
         WallpaperDevice.currentOutputSize
@@ -340,7 +365,10 @@ private struct GalleryWallpaperAssetTile: View {
         let textContent = HomelandWidgetTextContent.make(date: .now, showsMaoQuote: showsText)
         let config = WallpaperRenderConfig(
             asset: asset,
+            backgroundSource: backgroundSource,
             placement: placement,
+            textPlacement: textPlacement,
+            textScale: textScale,
             outputSize: outputSize,
             maoQuote: showsText ? textContent.maoQuote : nil,
             encouragementText: showsText ? textContent.encouragementText : nil,
@@ -356,9 +384,20 @@ private struct GalleryWallpaperAssetTile: View {
                 .frame(maxWidth: .infinity, alignment: .center)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(asset.title)
-                    .font(.headline)
-                    .lineLimit(1)
+                HStack(spacing: 8) {
+                    Text(asset.title)
+                        .font(.headline)
+                        .lineLimit(1)
+
+                    if backgroundSource.isCustomImage {
+                        Text("自选底图")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(Capsule(style: .continuous).fill(Color.accentColor))
+                    }
+                }
                 Text("适配\(WallpaperDevice.outputSizeDescription)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -367,5 +406,106 @@ private struct GalleryWallpaperAssetTile: View {
         }
         .padding(10)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .strokeBorder(isSelected ? Color.accentColor : Color.clear, lineWidth: 2)
+        }
+        .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
     }
 }
+
+#if os(iOS)
+private struct GalleryFilterChipStrip: View {
+    @Binding var selection: GallerySymbolFilter
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(GallerySymbolFilter.allCases) { filter in
+                    GalleryChip(
+                        title: filter.title,
+                        systemImage: filter.systemImage,
+                        isSelected: selection == filter
+                    ) {
+                        selection = filter
+                    }
+                }
+            }
+            .padding(.vertical, 2)
+        }
+        .scrollClipDisabled()
+    }
+}
+
+private struct WidgetFamilyChipStrip: View {
+    @Binding var selection: WidgetChromeFamily
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(WidgetChromeFamily.allCases) { family in
+                    GalleryChip(
+                        title: family.title,
+                        systemImage: family.systemImage,
+                        subtitle: family.detail,
+                        isSelected: selection == family
+                    ) {
+                        selection = family
+                    }
+                }
+            }
+            .padding(.vertical, 2)
+        }
+        .scrollClipDisabled()
+    }
+}
+
+private struct GalleryChip: View {
+    let title: String
+    let systemImage: String
+    var subtitle: String?
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 7) {
+                Image(systemName: systemImage)
+                    .font(.caption.weight(.semibold))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title)
+                        .font(.subheadline.weight(.semibold))
+                    if let subtitle {
+                        Text(subtitle)
+                            .font(.caption2.monospacedDigit())
+                            .foregroundStyle(isSelected ? .white.opacity(0.82) : .secondary)
+                    }
+                }
+            }
+            .foregroundStyle(isSelected ? .white : .primary)
+            .padding(.horizontal, 12)
+            .frame(minHeight: subtitle == nil ? 38 : 48)
+            .background(
+                Capsule(style: .continuous)
+                    .fill(isSelected ? Color.accentColor : Color.secondary.opacity(0.12))
+            )
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+private extension WidgetChromeFamily {
+    var systemImage: String {
+        switch self {
+        case .small:
+            "square"
+        case .medium:
+            "rectangle"
+        case .large:
+            "rectangle.portrait"
+        case .extraLarge:
+            "rectangle.split.3x1"
+        }
+    }
+}
+#endif

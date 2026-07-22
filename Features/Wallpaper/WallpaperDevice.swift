@@ -60,7 +60,7 @@ enum WallpaperDevice {
 #if os(macOS)
         0.10...1.00
 #else
-        0.65...1.00
+        0.35...1.00
 #endif
     }
 

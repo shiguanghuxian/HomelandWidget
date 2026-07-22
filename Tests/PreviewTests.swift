@@ -25,7 +25,10 @@ final class PreviewTests: XCTestCase {
             infoMode: .festival,
             layout: .landscapePanorama,
             showsMaoQuote: true,
-            wallpaperPlacement: WallpaperPlacement(anchor: .top, subjectScale: 0.48),
+            wallpaperPlacement: WallpaperPlacement(centerX: 0.41, centerY: 0.23, subjectScale: 0.48),
+            wallpaperTextPlacement: WallpaperTextPlacement(centerX: 0.32, centerY: 0.68),
+            wallpaperTextScale: 1.24,
+            wallpaperBackgroundSource: .customImageFile(URL(fileURLWithPath: "/tmp/current-wallpaper.jpg")),
             wallpaperBackgroundBlurRadius: 99,
             wallpaperShowsSymbolBackdrop: true
         )
@@ -37,8 +40,13 @@ final class PreviewTests: XCTestCase {
         XCTAssertEqual(state.asset.symbol, .partyFlag)
         XCTAssertEqual(state.asset.style, .festival)
         XCTAssertEqual(config.asset, state.asset)
-        XCTAssertEqual(config.placement.anchor, .top)
+        XCTAssertEqual(config.backgroundSource, .customImageFile(URL(fileURLWithPath: "/tmp/current-wallpaper.jpg")))
+        XCTAssertEqual(config.placement.centerX, 0.41)
+        XCTAssertEqual(config.placement.centerY, 0.23)
         XCTAssertEqual(config.placement.subjectScale, 0.48)
+        XCTAssertEqual(config.textPlacement.centerX, 0.32)
+        XCTAssertEqual(config.textPlacement.centerY, 0.68)
+        XCTAssertEqual(config.textScale, 1.24)
         XCTAssertEqual(config.backgroundBlurRadius, WallpaperRenderConfig.backgroundBlurRange.upperBound)
         XCTAssertTrue(config.showsSymbolBackdrop)
         XCTAssertEqual(config.maoQuote, textContent.maoQuote)
@@ -74,9 +82,19 @@ final class PreviewTests: XCTestCase {
         let source = try String(contentsOf: galleryView, encoding: .utf8)
 
         XCTAssertTrue(source.contains("@State private var productMode: GalleryProductMode = .widget"))
-        XCTAssertTrue(source.contains("WallpaperControlPanel("))
-        XCTAssertTrue(source.contains("wallpaperShowsSymbolBackdrop"))
+        XCTAssertTrue(source.contains("@State private var wallpaperEditorSession: WallpaperEditorSession?"))
+        XCTAssertTrue(source.contains(".fullScreenCover(item: $wallpaperEditorSession)"))
+        XCTAssertTrue(source.contains("WallpaperEditorView("))
+        XCTAssertTrue(source.contains("MacWallpaperEditorView("))
+        XCTAssertTrue(source.contains("wallpaperEditorSession != nil"))
+        XCTAssertTrue(source.contains("wallpaperEditorSession = WallpaperEditorSession"))
+        XCTAssertFalse(source.contains("WallpaperControlPanel("))
+        XCTAssertFalse(source.contains("wallpaperPreview"))
+        XCTAssertFalse(source.contains("wallpaperControls"))
         XCTAssertTrue(source.contains("WidgetFamilyPreview("))
+        XCTAssertTrue(source.contains("GalleryFilterChipStrip"))
+        XCTAssertTrue(source.contains("WidgetFamilyChipStrip"))
+        XCTAssertTrue(source.contains("GalleryChip("))
         XCTAssertTrue(source.contains("WidgetPreviewSizing.actualSize(for: previewFamily)"))
         XCTAssertTrue(source.contains("WallpaperDevice.currentOutputSize"))
         XCTAssertFalse(source.contains("TrueSizeWidgetPreview("))
@@ -96,13 +114,15 @@ final class PreviewTests: XCTestCase {
         let galleryBody = try sourceSection(
             in: source,
             from: "private var wallpaperGallery: some View",
-            to: "private var wallpaperPreview: some View"
+            to: "private var wallpaperAssetGrid: some View"
         )
         let iosBranch = try sourceSection(in: galleryBody, from: "#if os(iOS)", to: "#else")
 
-        XCTAssertTrue(iosBranch.contains("wallpaperControls"))
         XCTAssertTrue(iosBranch.contains("wallpaperAssetGrid"))
+        XCTAssertFalse(iosBranch.contains("wallpaperControls"))
         XCTAssertFalse(iosBranch.contains("wallpaperPreview"))
+        XCTAssertTrue(source.contains("private func openWallpaperEditor(_ asset: HomelandAsset)"))
+        XCTAssertTrue(source.contains("wallpaperEditorSession = WallpaperEditorSession"))
 
         let tileBody = try sourceSection(
             in: source,
@@ -111,6 +131,7 @@ final class PreviewTests: XCTestCase {
             missingEndFallback: true
         )
         XCTAssertTrue(tileBody.contains("WallpaperThumbnailCanvas(config: config)"))
+        XCTAssertTrue(tileBody.contains("自选底图"))
         XCTAssertFalse(tileBody.contains("WallpaperPreviewCanvas(config: config)"))
     }
 
@@ -128,6 +149,8 @@ final class PreviewTests: XCTestCase {
         XCTAssertTrue(viewSource.contains("@State private var displayMode: PreviewDisplayMode = .combined"))
         XCTAssertTrue(viewSource.contains("@State private var showsControlSheet = false"))
         XCTAssertTrue(viewSource.contains(".sheet(isPresented: $showsControlSheet)"))
+        XCTAssertTrue(viewSource.contains("iosPreviewToolbar"))
+        XCTAssertTrue(viewSource.contains(".presentationDragIndicator(.visible)"))
         XCTAssertTrue(viewSource.contains("alignment: .center"))
         XCTAssertTrue(viewSource.contains("HStack(alignment: .top, spacing: 18)"))
         XCTAssertTrue(sceneSource.contains("#if os(iOS)"))
@@ -141,6 +164,12 @@ final class PreviewTests: XCTestCase {
         XCTAssertTrue(sceneSource.contains("WidgetPreviewSizing.fittingScale("))
         XCTAssertTrue(sceneSource.contains("WidgetFamilyPreview("))
         XCTAssertTrue(sceneSource.contains("outputSize: WallpaperDevice.currentOutputSize"))
+        XCTAssertTrue(viewSource.contains("previewSwipeGesture"))
+        XCTAssertTrue(viewSource.contains("displayMode.next"))
+        XCTAssertTrue(viewSource.contains("displayMode.previous"))
+        XCTAssertTrue(viewSource.contains("guard displayMode != .wallpaper"))
+        XCTAssertTrue(sceneSource.contains("InteractiveWallpaperPreview("))
+        XCTAssertTrue(sceneSource.contains("textPlacement: $wallpaperTextPlacement"))
         XCTAssertFalse(sceneSource.contains("proxy.size.width * 0.84"))
         XCTAssertFalse(sceneSource.contains("proxy.size.width * 0.38"))
         XCTAssertFalse(sceneSource.contains("let widgetWidth"))

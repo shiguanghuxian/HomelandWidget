@@ -7,6 +7,8 @@ struct PreviewStage: View {
     let date: Date
     let family: WidgetChromeFamily
     let backdropMode: WidgetPreviewBackdropMode
+    @Binding var wallpaperPlacement: WallpaperPlacement
+    @Binding var wallpaperTextPlacement: WallpaperTextPlacement
 
     var body: some View {
         Group {
@@ -42,7 +44,9 @@ struct PreviewStage: View {
             case .wallpaper:
                 WallpaperDetailPreview(
                     state: state,
-                    textContent: textContent
+                    textContent: textContent,
+                    wallpaperPlacement: $wallpaperPlacement,
+                    wallpaperTextPlacement: $wallpaperTextPlacement
                 )
                 .frame(maxWidth: wallpaperDetailMaxWidth)
             }
@@ -250,6 +254,8 @@ private struct WidgetDetailPreview: View {
 private struct WallpaperDetailPreview: View {
     let state: PreviewRenderState
     let textContent: HomelandWidgetTextContent
+    @Binding var wallpaperPlacement: WallpaperPlacement
+    @Binding var wallpaperTextPlacement: WallpaperTextPlacement
 
     private var wallpaperConfig: WallpaperRenderConfig {
         state.wallpaperConfig(
@@ -269,7 +275,11 @@ private struct WallpaperDetailPreview: View {
                     .foregroundStyle(.secondary)
             }
 
-            WallpaperPreview(config: wallpaperConfig)
+            InteractiveWallpaperPreview(
+                config: wallpaperConfig,
+                placement: $wallpaperPlacement,
+                textPlacement: $wallpaperTextPlacement
+            )
         }
     }
 }

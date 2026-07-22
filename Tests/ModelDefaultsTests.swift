@@ -116,6 +116,19 @@ final class ModelDefaultsTests: XCTestCase {
         XCTAssertFalse(widgetInfoSource.contains("UISupportedInterfaceOrientations"))
     }
 
+    func testPrivacyPolicyMentionsCustomWallpaperBackgroundHandling() throws {
+        let projectRoot = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let privacyPolicy = projectRoot.appendingPathComponent("隐私.md")
+        let source = try String(contentsOf: privacyPolicy, encoding: .utf8)
+
+        XCTAssertTrue(source.contains("自选壁纸底图"))
+        XCTAssertTrue(source.contains("系统照片选择器读取你明确选中的那一张图片或截图"))
+        XCTAssertTrue(source.contains("使用当前桌面壁纸"))
+        XCTAssertTrue(source.contains("仅保存在你的设备本地"))
+    }
+
     func testAllSymbolsUseOfficialLayers() {
         let expectedOfficialNames: [HomelandSymbol: String] = [
             .nationalFlag: "official_national_flag",

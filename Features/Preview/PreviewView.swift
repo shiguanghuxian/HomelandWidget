@@ -7,6 +7,9 @@ struct PreviewView: View {
     @Binding var selectedLayout: WidgetLayout
     @Binding var showsMaoQuote: Bool
     @Binding var wallpaperPlacement: WallpaperPlacement
+    @Binding var wallpaperTextPlacement: WallpaperTextPlacement
+    @Binding var wallpaperTextScale: CGFloat
+    @Binding var wallpaperBackgroundSource: WallpaperBackgroundSource
     @Binding var wallpaperBackgroundBlurRadius: CGFloat
     @Binding var wallpaperShowsSymbolBackdrop: Bool
     @State private var displayMode: PreviewDisplayMode = .combined
@@ -22,6 +25,9 @@ struct PreviewView: View {
             layout: selectedLayout,
             showsMaoQuote: showsMaoQuote,
             wallpaperPlacement: wallpaperPlacement,
+            wallpaperTextPlacement: wallpaperTextPlacement,
+            wallpaperTextScale: wallpaperTextScale,
+            wallpaperBackgroundSource: wallpaperBackgroundSource,
             wallpaperBackgroundBlurRadius: wallpaperBackgroundBlurRadius,
             wallpaperShowsSymbolBackdrop: wallpaperShowsSymbolBackdrop
         )
@@ -41,18 +47,8 @@ struct PreviewView: View {
         let textContent = renderState.textContent(date: date)
 
         return GeometryReader { proxy in
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .center, spacing: 12) {
-                    PreviewCompactHeader(asset: renderState.asset)
-                    Spacer(minLength: 8)
-                    Button {
-                        showsControlSheet = true
-                    } label: {
-                        Label("调整", systemImage: "slider.horizontal.3")
-                    }
-                    .buttonStyle(.bordered)
-                }
-
+            VStack(alignment: .center, spacing: 10) {
+                iosPreviewToolbar
                 previewModePicker
 
                 PreviewStage(
@@ -61,11 +57,15 @@ struct PreviewView: View {
                     textContent: textContent,
                     date: date,
                     family: previewFamily,
-                    backdropMode: previewBackdropMode
+                    backdropMode: previewBackdropMode,
+                    wallpaperPlacement: $wallpaperPlacement,
+                    wallpaperTextPlacement: $wallpaperTextPlacement
                 )
                 .frame(maxWidth: .infinity, maxHeight: max(320, proxy.size.height - 112), alignment: .center)
+                .gesture(previewSwipeGesture)
+                .animation(.snappy(duration: 0.22), value: displayMode)
             }
-            .padding(.horizontal)
+            .padding(.horizontal, 16)
             .padding(.top, 10)
         }
         .sheet(isPresented: $showsControlSheet) {
@@ -92,6 +92,7 @@ struct PreviewView: View {
                 }
             }
             .presentationDetents([.medium, .large])
+            .presentationDragIndicator(.visible)
         }
         .navigationTitle("预览")
         .navigationBarTitleDisplayMode(.inline)
@@ -113,7 +114,9 @@ struct PreviewView: View {
                         textContent: textContent,
                         date: date,
                         family: previewFamily,
-                        backdropMode: previewBackdropMode
+                        backdropMode: previewBackdropMode,
+                        wallpaperPlacement: $wallpaperPlacement,
+                        wallpaperTextPlacement: $wallpaperTextPlacement
                     )
                 }
                 .frame(maxWidth: 960, alignment: .leading)
@@ -146,6 +149,63 @@ struct PreviewView: View {
         }
         .pickerStyle(.segmented)
     }
+
+#if os(iOS)
+    private var iosPreviewToolbar: some View {
+        HStack(spacing: 10) {
+            Label {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(renderState.asset.title)
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                    Text(renderState.asset.subtitle)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+            } icon: {
+                Image(systemName: renderState.asset.symbol.systemImage)
+                    .font(.subheadline.weight(.semibold))
+                    .frame(width: 30, height: 30)
+                    .foregroundStyle(.white)
+                    .background(Circle().fill(Color.accentColor))
+            }
+
+            Spacer(minLength: 8)
+
+            Button {
+                showsControlSheet = true
+            } label: {
+                Image(systemName: "slider.horizontal.3")
+                    .font(.headline)
+                    .frame(width: 42, height: 42)
+            }
+            .buttonStyle(.plain)
+            .background(.thinMaterial, in: Circle())
+            .accessibilityLabel("调整预览设置")
+        }
+        .padding(.leading, 10)
+        .padding(.trailing, 4)
+        .padding(.vertical, 6)
+        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+    }
+
+    private var previewSwipeGesture: some Gesture {
+        DragGesture(minimumDistance: 28)
+            .onEnded { value in
+                guard displayMode != .wallpaper else { return }
+                let horizontal = value.translation.width
+                let vertical = value.translation.height
+                guard abs(horizontal) > 54, abs(horizontal) > abs(vertical) * 1.35 else {
+                    return
+                }
+
+                withAnimation(.snappy(duration: 0.22)) {
+                    displayMode = horizontal < 0 ? displayMode.next : displayMode.previous
+                }
+            }
+    }
+#endif
 }
 
 enum WidgetPreviewBackdropMode: String, CaseIterable, Identifiable {

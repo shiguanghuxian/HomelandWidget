@@ -32,6 +32,9 @@ struct RootView: View {
     @State private var selectedLayout: WidgetLayout = .emblemCard
     @State private var showsMaoQuote = MaoQuoteCatalog.defaultShowsQuote
     @State private var wallpaperPlacement = WallpaperPlacement.default
+    @State private var wallpaperTextPlacement = WallpaperTextPlacement.default
+    @State private var wallpaperTextScale = WallpaperRenderConfig.defaultTextScale
+    @State private var wallpaperBackgroundSource = WallpaperBackgroundSource.builtInAsset
     @State private var wallpaperBackgroundBlurRadius = WallpaperRenderConfig.defaultBackgroundBlurRadius
     @State private var wallpaperShowsSymbolBackdrop = false
 
@@ -43,6 +46,9 @@ struct RootView: View {
                     selectedSymbol: $selectedSymbol,
                     selectedStyle: $selectedStyle,
                     wallpaperPlacement: $wallpaperPlacement,
+                    wallpaperTextPlacement: $wallpaperTextPlacement,
+                    wallpaperTextScale: $wallpaperTextScale,
+                    wallpaperBackgroundSource: $wallpaperBackgroundSource,
                     wallpaperBackgroundBlurRadius: $wallpaperBackgroundBlurRadius,
                     wallpaperShowsSymbolBackdrop: $wallpaperShowsSymbolBackdrop,
                     showsMaoQuote: $showsMaoQuote
@@ -58,6 +64,9 @@ struct RootView: View {
                     selectedLayout: $selectedLayout,
                     showsMaoQuote: $showsMaoQuote,
                     wallpaperPlacement: $wallpaperPlacement,
+                    wallpaperTextPlacement: $wallpaperTextPlacement,
+                    wallpaperTextScale: $wallpaperTextScale,
+                    wallpaperBackgroundSource: $wallpaperBackgroundSource,
                     wallpaperBackgroundBlurRadius: $wallpaperBackgroundBlurRadius,
                     wallpaperShowsSymbolBackdrop: $wallpaperShowsSymbolBackdrop
                 )
@@ -88,6 +97,9 @@ struct RootView: View {
                     selectedSymbol: $selectedSymbol,
                     selectedStyle: $selectedStyle,
                     wallpaperPlacement: $wallpaperPlacement,
+                    wallpaperTextPlacement: $wallpaperTextPlacement,
+                    wallpaperTextScale: $wallpaperTextScale,
+                    wallpaperBackgroundSource: $wallpaperBackgroundSource,
                     wallpaperBackgroundBlurRadius: $wallpaperBackgroundBlurRadius,
                     wallpaperShowsSymbolBackdrop: $wallpaperShowsSymbolBackdrop,
                     showsMaoQuote: $showsMaoQuote
@@ -100,6 +112,9 @@ struct RootView: View {
                     selectedLayout: $selectedLayout,
                     showsMaoQuote: $showsMaoQuote,
                     wallpaperPlacement: $wallpaperPlacement,
+                    wallpaperTextPlacement: $wallpaperTextPlacement,
+                    wallpaperTextScale: $wallpaperTextScale,
+                    wallpaperBackgroundSource: $wallpaperBackgroundSource,
                     wallpaperBackgroundBlurRadius: $wallpaperBackgroundBlurRadius,
                     wallpaperShowsSymbolBackdrop: $wallpaperShowsSymbolBackdrop
                 )

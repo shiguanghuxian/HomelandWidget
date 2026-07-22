@@ -4,9 +4,13 @@ struct WallpaperView: View {
     @Binding var selectedSymbol: HomelandSymbol
     @Binding var selectedStyle: VisualStyle
     @State private var placement = WallpaperPlacement.default
+    @State private var textPlacement = WallpaperTextPlacement.default
+    @State private var textScale = WallpaperRenderConfig.defaultTextScale
+    @State private var backgroundSource = WallpaperBackgroundSource.builtInAsset
     @State private var backgroundBlurRadius = WallpaperRenderConfig.defaultBackgroundBlurRadius
     @State private var showsSymbolBackdrop = false
     @State private var showsText = false
+    @State private var dragTarget: WallpaperCanvasEditableLayer = .subject
     @State private var textContent = HomelandWidgetTextContent.make(date: .now, showsMaoQuote: true)
     @State private var exportState: WallpaperExportState = .idle
     @State private var exportedURL: URL?
@@ -21,7 +25,10 @@ struct WallpaperView: View {
     private var renderConfig: WallpaperRenderConfig {
         WallpaperRenderConfig(
             asset: asset,
+            backgroundSource: backgroundSource,
             placement: placement,
+            textPlacement: textPlacement,
+            textScale: textScale,
             outputSize: WallpaperDevice.currentOutputSize,
             maoQuote: showsText ? textContent.maoQuote : nil,
             encouragementText: showsText ? textContent.encouragementText : nil,
@@ -31,6 +38,19 @@ struct WallpaperView: View {
     }
 
     var body: some View {
+#if os(iOS)
+        WallpaperEditorView(
+            selectedSymbol: $selectedSymbol,
+            selectedStyle: $selectedStyle,
+            placement: $placement,
+            textPlacement: $textPlacement,
+            textScale: $textScale,
+            backgroundSource: $backgroundSource,
+            backgroundBlurRadius: $backgroundBlurRadius,
+            showsSymbolBackdrop: $showsSymbolBackdrop,
+            showsText: $showsText
+        )
+#else
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 header
@@ -40,6 +60,7 @@ struct WallpaperView: View {
             .padding()
         }
         .navigationTitle("壁纸")
+#endif
     }
 
     private var header: some View {
@@ -55,12 +76,13 @@ struct WallpaperView: View {
     }
 
     private var wallpaperPreview: some View {
-        WallpaperPreview(config: renderConfig)
-#if os(iOS)
+        InteractiveWallpaperPreview(
+            config: renderConfig,
+            placement: $placement,
+            textPlacement: $textPlacement,
+            dragMode: .locked(dragTarget)
+        )
             .frame(maxWidth: .infinity)
-#else
-            .frame(maxWidth: previewMaxWidth)
-#endif
     }
 
     private var previewMaxWidth: CGFloat {
@@ -94,6 +116,10 @@ struct WallpaperView: View {
             selectedSymbol: $selectedSymbol,
             selectedStyle: $selectedStyle,
             placement: $placement,
+            textPlacement: $textPlacement,
+            textScale: $textScale,
+            dragTarget: $dragTarget,
+            backgroundSource: $backgroundSource,
             backgroundBlurRadius: $backgroundBlurRadius,
             showsSymbolBackdrop: $showsSymbolBackdrop,
             showsText: $showsText,
@@ -101,12 +127,21 @@ struct WallpaperView: View {
             exportState: exportState,
             exportedURL: exportedURL,
             exportAction: exportWallpaper,
-            setDesktopWallpaperAction: setDesktopWallpaper
+            setDesktopWallpaperAction: setDesktopWallpaper,
+            showsTouchPreview: showsWallpaperTouchPreview
         )
 #if os(iOS)
         .frame(maxWidth: .infinity)
 #else
         .frame(maxWidth: 420)
+#endif
+    }
+
+    private var showsWallpaperTouchPreview: Bool {
+#if os(iOS)
+        true
+#else
+        false
 #endif
     }
 
